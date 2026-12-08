@@ -379,6 +379,79 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .brand small{font-size:11px}
 @media(min-width:701px){.stick{position:sticky;top:0;z-index:15;background:var(--paper);margin:0 -8px;padding:12px 8px 16px}.stick .filters{margin-bottom:0}}
 @media(max-width:700px){.top .act{justify-content:flex-start;flex:1 1 auto}}
+
+/* ===== 星海图鉴 ===== */
+.ssh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 16px}
+
+.ssgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,34vw,620px);gap:20px;align-items:start}
+.ssmap{position:relative;display:grid;place-items:center;height:calc(100vh - 210px);min-height:420px;padding:5%;border-radius:28px;overflow:hidden;background:url(assets/starsea/bg.webp) center/cover,#0d1234}
+.ssin{position:relative;height:100%;max-width:100%}
+.sspin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:2px}
+.sspin span{font-size:12px;color:#fff6d8;background:rgba(10,18,50,.6);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.sspin[data-dim]{opacity:.3}
+.sspin[aria-pressed=true] span{background:var(--honey);color:var(--ink)}
+.ssbase{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.65}
+.ssstars{position:absolute;left:0;top:0;pointer-events:none}
+.ssmoon{position:absolute;width:6.5cqw;transform:translate(-50%,-50%);pointer-events:none}
+.ssmoon img{display:block;width:100%;filter:drop-shadow(0 1px 2px rgba(8,14,40,.5))}
+.ssin{container-type:inline-size}
+/* desktop: fit the square map inside the box without stretching (box is a size container) */
+@media(min-width:1101px){.ssmap{container-type:size}.ssin{height:auto;width:min(100cqw,100cqh)}}
+.sspin{gap:2px;transform:translate(-50%,-2.9cqw)}
+.sspin{isolation:isolate}
+.sspin img{width:5.2cqw;height:5.2cqw;object-fit:contain;filter:drop-shadow(0 1px 1.5px rgba(8,14,40,.6));transition:transform .15s}
+.sspin:hover img,.sspin[aria-pressed=true] img{transform:scale(1.18)}
+.ssgate{position:absolute;pointer-events:none}
+.ssgate img{display:block;width:100%;height:100%;object-fit:fill}
+.ssgate span{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);font-size:12px;color:#fff6d8;background:rgba(10,18,50,.6);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.ssside{display:grid;gap:14px;position:sticky;top:12px;height:calc(100vh - 210px);min-height:420px;grid-template-rows:auto minmax(0,1fr)}
+#ssinfo{position:relative;overflow:auto;background:none;padding:0;border-radius:24px;scrollbar-width:auto;scrollbar-color:#c4b48b transparent}
+#ssinfo::-webkit-scrollbar{width:16px}
+#ssinfo::-webkit-scrollbar-track{background:transparent;margin:16px 0}
+#ssinfo::-webkit-scrollbar-thumb{background:#c4b48b;border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+.ssname{position:absolute;left:28px;bottom:24px;z-index:3;display:flex;align-items:center;gap:10px;font-size:30px;color:#fff6d8;text-shadow:0 2px 8px rgba(5,10,35,.6)}
+.sshelp{width:26px;height:26px;border-radius:99px;border:2px solid rgba(255,246,216,.7);background:rgba(10,18,50,.4);color:#fff6d8;font:inherit;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;text-shadow:none}
+.sshelp:hover,.sshelp[aria-expanded=true]{background:var(--honey);border-color:var(--honey);color:var(--ink)}
+.sstip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:300px;background:var(--sheet);color:var(--ink);font-size:13px;line-height:1.6;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(5,10,35,.35);text-shadow:none}
+.sscard{background:var(--sheet);border-radius:24px;padding:16px 18px;margin:0 0 12px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.sscard:last-child{margin-bottom:0}
+.sscard:hover{box-shadow:inset 0 0 0 2px rgba(196,180,139,.6)}
+.sscard[aria-current]{background:#fbf0cf;box-shadow:inset 0 0 0 2px var(--honey)}
+.ssch{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:2px;border-bottom:1.5px dashed rgba(196,180,139,.45)}
+.ssnm{min-width:0}
+.ssnm h3{font-size:19px;line-height:1.1;margin:0}
+.ssnm small{display:block;font-size:12px;line-height:1.2;color:var(--mute);letter-spacing:.02em}
+.sstags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sscard .sstag{margin:0;font-size:12px;padding:3px 10px;background:var(--chip);color:#7a6a45;vertical-align:0}
+.sscard .sslater{display:inline-flex;align-items:center;gap:4px;background:none;color:#8f7d50;box-shadow:inset 0 0 0 1.5px #d5c595}
+.sslater svg{width:11px;height:11px}
+.sscard .k{margin:10px 0 6px}
+.ssno{display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:#1d2a5c;color:#fff6d8;font-size:17px;flex:none}
+.sscard[aria-current] .ssno{background:var(--honey);color:var(--ink)}
+.sspin span b{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:99px;background:#fff6d8;color:#1d2a5c;font-size:11px;margin:0 4px 0 -5px;font-weight:inherit}
+.sspin span em{font-style:normal}
+.sspin[aria-pressed=true] span b{background:var(--ink);color:var(--honey)}
+.ssbox{background:var(--sheet);border-radius:24px;padding:16px 18px}
+.ssbox h3{font-size:18px;margin:0 0 2px}
+.ssbox .k{font-size:12px;color:var(--mute);margin:12px 0 6px;display:flex;align-items:center;gap:4px}
+.ssbox .k:first-child{margin-top:0}
+.ssbox .ssnbk{font-size:14px;gap:0;margin-bottom:8px}
+.ssnbk .gi{width:16px;height:16px;vertical-align:-3px}
+.ssnbs{display:flex;gap:28px;flex-wrap:wrap}
+.ssnbg{display:grid;gap:0;align-content:start}
+.ssnbrow{display:flex;gap:14px}
+.ssnbt{font-size:13px;color:var(--mute)}
+.ssnb{display:grid;justify-items:center;gap:2px}
+.ssnb img{width:52px;height:52px;object-fit:contain}
+.ssnb b{font-size:13px}
+.sstag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;background:var(--chip);color:var(--mute);margin-left:6px;vertical-align:2px}
+.sschips{display:flex;flex-wrap:wrap;gap:6px}
+.sschips span{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:99px;padding:3px 10px 3px 6px;font-size:13px}
+.sschips img{width:22px;height:22px;object-fit:contain}
+.ssempty{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:1100px){.ssgrid{grid-template-columns:minmax(0,1fr)}.ssside{position:static;height:auto;min-height:0}#ssinfo{overflow:visible}.ssmap{height:auto;min-height:0}.ssin{height:auto;width:100%}}
+@media(max-width:700px){.ssname{left:14px;top:12px;bottom:auto;font-size:18px}.sshelp{width:22px;height:22px;font-size:13px}.sstip{top:calc(100% + 8px);bottom:auto;max-width:260px}.sspin span{background:none;padding:0}.sspin span em{display:none}}
+input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
 </style>
 </head>
 <body>
@@ -409,7 +482,7 @@ dialog.wide .ndg .art{align-self:center;position:static}
     <span class="mi soon"><span class="ni"><svg viewBox="3.10 2.50 27 27" aria-hidden="true"><path d="M3.2 16c0-5 5.6-8.6 11.8-8.6 4.6 0 8 2.2 10 5.2l3.6-3.2c.6-.5 1.5-.1 1.4.7l-.8 5.9.8 5.9c.1.8-.8 1.2-1.4.7l-3.6-3.2c-2 3-5.4 5.2-10 5.2C8.8 24.6 3.2 21 3.2 16Z" fill="#4f4038"/><circle cx="8.6" cy="14.4" r="1.6" fill="#e8dfc8"/><path d="M12.6 10.6c1.9 2.6 1.9 8.2 0 10.8" fill="none" stroke="#e8dfc8" stroke-width="1.5" stroke-linecap="round"/></svg></span>生物图鉴<i>即将上线</i></span>
     <span class="mi soon"><span class="ni"><svg viewBox="2.75 3.15 27 27" aria-hidden="true"><mask id="fmk"><rect x="0" y="0" width="32" height="32" fill="#fff"/><circle cx="22.4" cy="9.4" r="4.6" fill="#000"/></mask><ellipse cx="15" cy="17.5" rx="9.5" ry="11" fill="#4f4038" mask="url(#fmk)"/><path d="M10.8 16.2l3.4-1.3" stroke="#e8dfc8" stroke-width="1.6" stroke-linecap="round"/></svg></span>家具图鉴<i>即将上线</i></span>
     <span class="mi soon"><span class="ni"><svg viewBox="3.20 3.00 27 27" aria-hidden="true"><path d="M15.6 28.4c-1.3-1.6-1.6-4-1.2-6.4.3-1.8.6-3.2.5-4.8" fill="none" stroke="#4f4038" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 17.6C10 17.8 6.2 14.6 5.4 9.4c4.6-.2 8.4 3.2 9 8.2Z" fill="#4f4038"/><path d="M14.8 17.6c1.4-5.8 6.8-9.4 13.2-9.2-1 5.8-6.8 9.6-13.2 9.2Z" fill="#4f4038"/><path d="M15.2 12.8c-1.3-3.2.1-6.8 2.8-8.2 1.3 3.2-.1 6.6-2.8 8.2Z" fill="#4f4038"/></svg></span>植物图鉴<i>即将上线</i></span>
-    <span class="mi soon"><span class="ni"><svg viewBox="1.75 -0.9 31 31" aria-hidden="true"><circle cx="14.3" cy="2.8" r="1.6" fill="#4f4038"/><path d="M8.11 5.46 A2.48 2.48 0 0 1 12.33 7.52 A2.48 2.48 0 0 1 11.68 12.18 A2.48 2.48 0 0 1 7.05 13.00 A2.48 2.48 0 0 1 4.84 8.84 A2.48 2.48 0 0 1 8.11 5.46Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.50 5.20 L21.62 6.76 L23.45 7.34 L22.31 8.89 L22.32 10.81 L20.50 10.20 L18.68 10.81 L18.69 8.89 L17.55 7.34 L19.38 6.76Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.6 18.4C9 16.6 18 14.2 28.2 13.4" fill="none" stroke="#4f4038" stroke-width="1.7" stroke-linecap="round"/><path d="M3.2 20.6C10 19.8 18 17.4 26.2 16.8C26.4 19.6 23 22.4 18.6 24.6C14.6 26.6 9.6 27.6 6.6 25.4C5 24.2 4.4 22.6 3.2 20.6Z" fill="#4f4038" stroke="#4f4038" stroke-width="1" stroke-linejoin="round"/><path d="M3.8 21.4C6.6 21.8 8.6 22.1 10.8 22" fill="none" stroke="#e8dfc8" stroke-width=".9" stroke-linecap="round"/><circle cx="29.6" cy="15" r="1.6" fill="#4f4038"/><rect x="27.9" y="17.1" width="3.8" height="5.4" rx="1.6" fill="#4f4038"/></svg></span>星海图鉴<i>即将上线</i></span>
+    <a class="mi" href="#starsea" data-view="starsea"><span class="ni"><svg viewBox="1.75 -0.9 31 31" aria-hidden="true"><circle cx="14.3" cy="2.8" r="1.6" fill="#4f4038"/><path d="M8.11 5.46 A2.48 2.48 0 0 1 12.33 7.52 A2.48 2.48 0 0 1 11.68 12.18 A2.48 2.48 0 0 1 7.05 13.00 A2.48 2.48 0 0 1 4.84 8.84 A2.48 2.48 0 0 1 8.11 5.46Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.50 5.20 L21.62 6.76 L23.45 7.34 L22.31 8.89 L22.32 10.81 L20.50 10.20 L18.68 10.81 L18.69 8.89 L17.55 7.34 L19.38 6.76Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.6 18.4C9 16.6 18 14.2 28.2 13.4" fill="none" stroke="#4f4038" stroke-width="1.7" stroke-linecap="round"/><path d="M3.2 20.6C10 19.8 18 17.4 26.2 16.8C26.4 19.6 23 22.4 18.6 24.6C14.6 26.6 9.6 27.6 6.6 25.4C5 24.2 4.4 22.6 3.2 20.6Z" fill="#4f4038" stroke="#4f4038" stroke-width="1" stroke-linejoin="round"/><path d="M3.8 21.4C6.6 21.8 8.6 22.1 10.8 22" fill="none" stroke="#e8dfc8" stroke-width=".9" stroke-linecap="round"/><circle cx="29.6" cy="15" r="1.6" fill="#4f4038"/><rect x="27.9" y="17.1" width="3.8" height="5.4" rx="1.6" fill="#4f4038"/></svg></span>星海图鉴</a>
   </nav>
   <button class="cplink" id="cpbtn">版权声明</button>
   <p class="note">玩家自制的非官方资料站，与游戏开发商和发行商无关。数据以游戏内为准。</p>
@@ -481,6 +554,19 @@ dialog.wide .ndg .art{align-self:center;position:static}
     <div class="fr"><span class="fl">星系</span><div class="opts" id="fGal"></div></div>
   </div></div>
   <div class="grid ngrid" id="nlist"></div>
+</section>
+<section class="sheet" id="v-starsea" hidden>
+  <div class="stick"><div class="top">
+    <div class="act"></div>
+    <div class="tool"><input class="q" id="ssq" type="search" placeholder="搜星屿、生物或植物，如：独角仙" autocomplete="off"></div>
+  </div>
+  <div class="filters">
+    <div class="fr"><span class="fl">星区</span><div class="opts" id="sstabs"></div></div>
+  </div></div>
+  <div class="ssgrid">
+    <div class="ssmap" id="ssmap"></div>
+    <aside class="ssside"><div class="ssbox" id="ssnb"></div><div class="ssbox" id="ssinfo"></div></aside>
+  </div>
 </section>
 </div>
 </div>
@@ -728,11 +814,76 @@ function openNb(n){
   d.showModal();
 }
 $("nq").addEventListener("input",drawNb);
+
+/* ===== 星海图鉴 ===== */
+const SS=__SS__;
+st.ssr=st.ssr||SS.regions[0].id;
+const SSI=new Set(SS.icons);const ssIc=id=>SSI.has(id)?`<img src="assets/species/${id}.webp" alt="" loading="lazy">`:"";
+const ssCat=ids=>{const g={};for(const id of ids){const p=String(id).slice(0,2);const c=p==="41"?"鱼":p==="44"?"昆虫":p==="43"||p==="42"?"海岸生物":p==="30"?"矿石":p==="12"?"作物":"植物";(g[c]=g[c]||[]).push(id)}return g};
+const ssChips=ids=>`<div class="sschips">${ids.map(id=>`<span>${ssIc(id)}${esc(SS.items[id]||id)}</span>`).join("")}</div>`;
+let ssSel=null;
+/* number islets: open-from-start first, then those that open after 8 visits; each group in reading order (rows of ~10% height, left to right) */
+const ssNo=R=>{const s=[...R.islets].sort((a,b)=>(a.later?1:0)-(b.later?1:0)||Math.floor(a.pos[1]/10)-Math.floor(b.pos[1]/10)||a.pos[0]-b.pos[0]);return new Map(s.map((i,k)=>[i.id,k+1]))};
+/* Background stars: a sparse fixed pattern plus two fill-ins, drawn on a canvas so they can avoid the map and the box edges at any size. */
+const SSTAR=new Image();SSTAR.src="assets/starsea/star.png";
+const SSPAT=[[90,120,11],[520,80,9],[380,470,12],[140,560,8],[600,360,10]];
+function ssStars(){
+  const box=$("ssmap"),cv=box.querySelector(".ssstars"),base=box.querySelector(".ssbase");
+  if(!cv||!base||!base.naturalWidth||!SSTAR.naturalWidth)return;
+  const W=box.clientWidth,H=box.clientHeight,d=devicePixelRatio||1;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+"px";cv.style.height=H+"px";
+  const ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const br=box.getBoundingClientRect(),mr=base.getBoundingClientRect(),N=256,oc=document.createElement("canvas");
+  oc.width=oc.height=N;const o=oc.getContext("2d");o.drawImage(base,0,0,N,N);const A=o.getImageData(0,0,N,N).data;
+  const alpha=(x,y)=>{const u=(x-mr.left+br.left)/mr.width,v=(y-mr.top+br.top)/mr.height;return u<0||v<0||u>=1||v>=1?0:A[(Math.floor(v*N)*N+Math.floor(u*N))*4+3]};
+  const E=Math.min(80,W*.08,H*.08);
+  const nb=box.querySelector(".ssname").getBoundingClientRect(),nx0=nb.left-br.left-30,nx1=nb.right-br.left+30,ny0=nb.top-br.top-30;
+  const clear=(x,y)=>{if(x<E||y<E||x>W-E||y>H-E||(x>nx0&&x<nx1&&y>ny0))return false;for(const r of[0,20,40])for(let a=0;a<16;a++)if(alpha(x+r*Math.cos(a*Math.PI/8),y+r*Math.sin(a*Math.PI/8))>3)return false;return true};
+  const pts=[];
+  for(let ox=0;ox<W;ox+=640)for(let oy=0;oy<H;oy+=640)for(const[x,y,r]of SSPAT)if(clear(ox+x,oy+y))pts.push([ox+x,oy+y,r]);
+  for(const r of[9,10]){let best=null,bd=0;for(let x=E;x<=W-E;x+=12)for(let y=E;y<=H-E;y+=12){if(!clear(x,y))continue;const m=Math.min(1e9,...pts.map(p=>Math.hypot(p[0]-x,p[1]-y)));if(m>bd){bd=m;best=[x,y,r]}}if(best)pts.push(best)}
+  for(const[x,y,r]of pts){const s=r/24*SSTAR.naturalWidth;ctx.drawImage(SSTAR,x-s/2,y-s/2,s,s)}
+}
+SSTAR.addEventListener("load",()=>{if(!$("v-starsea").hidden)ssStars()});
+new ResizeObserver(()=>{if(!$("v-starsea").hidden)ssStars()}).observe($("ssmap"));
+function ssPick(id,scroll){
+  ssSel=id;
+  document.querySelectorAll("#ssmap [data-ssi]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ssi===id));
+  document.querySelectorAll("#ssinfo [data-ssc]").forEach(c=>c.toggleAttribute("aria-current",+c.dataset.ssc===id));
+  const c=$("ssc-"+id),box=$("ssinfo");if(!scroll||!c)return;
+  if(box.scrollHeight>box.clientHeight+1)box.scrollTo({top:c.offsetTop,behavior:"smooth"});
+  else c.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function drawSS(){
+  const R=SS.regions.find(r=>r.id===st.ssr)||SS.regions[0];
+  const q=(st.ssq||"").trim().toLowerCase(),hit=i=>!q||i.name.includes(q)||[...i.species,...i.plants].some(id=>(SS.items[id]||"").toLowerCase().includes(q));
+  $("sstabs").innerHTML=SS.regions.map(r=>`<button class="o" data-ssr="${r.id}" aria-pressed="${r.id===R.id}">${FLI[r.name.slice(0,2)]||""}${esc(r.name)}<i>${r.islets.filter(hit).length}</i></button>`).join("");
+  if(ssSel&&!R.islets.some(i=>i.id===ssSel))ssSel=null;
+  const NO=ssNo(R);
+  $("ssmap").style.setProperty("--ar",R.ar[0]/R.ar[1]);
+  $("ssmap").innerHTML=`<canvas class="ssstars"></canvas><div class="ssname">${esc(R.name)}<button class="sshelp" type="button" aria-label="开放说明" aria-expanded="false">?</button><div class="sstip" hidden>本区星屿 ${R.islets.length} 座：${R.islets.filter(i=>!i.later).length} 座首次旅行即开放，${R.islets.filter(i=>i.later).length} 座在拜访 8 座不同星屿后开放：${R.islets.filter(i=>i.later).sort((a,b)=>NO.get(a.id)-NO.get(b.id)).map(i=>`${NO.get(i.id)} ${esc(i.name)}`).join("、")}。</div></div><div class="ssin" style="aspect-ratio:${R.ar[0]}/${R.ar[1]}"><img class="ssbase" src="${R.map}" alt="${esc(R.name)} 星海地图"><span class="ssmoon" style="left:${R.moon[0]}%;top:${R.moon[1]}%"><img src="assets/starsea/pins/station.webp" alt="空间站"></span>`+R.gates.map(g=>{const[b0,b1,b2,b3]=g[3],pw=b2*.08,ph=b3*.08;return `<span class="ssgate" style="left:${b0-pw}%;top:${b1-ph}%;width:${b2+2*pw}%;height:${b3+2*ph}%"><img src="assets/starsea/pins/stardoor.webp" alt=""><span>前往${esc(g[0])}</span></span>`}).join("")+R.islets.map(i=>`<button class="sspin" data-ssi="${i.id}" style="left:${i.pos[0]}%;top:${i.pos[1]}%" aria-pressed="${i.id===ssSel}" title="${esc(i.name)}"${hit(i)?"":" data-dim"}><img src="assets/starsea/types/${i.pin}.webp" alt=""><span><b>${NO.get(i.id)}</b><em>${esc(i.name)}</em></span></button>`).join("")+`</div>`;
+  {const b=$("ssmap").querySelector(".ssbase");b.complete?ssStars():b.addEventListener("load",ssStars)}
+  $("ssnb").innerHTML=`<div class="k ssnbk"><svg class="gi" viewBox="0.50 -0.30 31 31" aria-hidden="true"><path d="M7 9.5 9.5 4.5l4.2 4M25 9.5 22.5 4.5l-4.2 4" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="11" ry="9.5" fill="currentColor"/><circle cx="11.6" cy="16.5" r="1.7" fill="#fbf7e8"/><circle cx="20.4" cy="16.5" r="1.7" fill="#fbf7e8"/><path d="M14.4 20.4c.9.9 2.3.9 3.2 0" fill="none" stroke="#fbf7e8" stroke-width="1.5" stroke-linecap="round"/></svg>区域可初次偶遇的友邻</div><div class="ssnbs">`+["白天","夜晚"].map(tm=>{const L=R.neighbors.filter(n=>(n.time||"白天")===tm);return L.length?`<div class="ssnbg"><span class="ssnbt">${tm}</span><div class="ssnbrow">${L.map(n=>`<div class="ssnb"><img src="assets/neighbors/${n.id}.png" alt=""><b>${esc(n.name)}</b></div>`).join("")}</div></div>`:""}).join("")+`</div>`;
+  const L=[...R.islets].filter(hit).sort((a,b)=>NO.get(a.id)-NO.get(b.id));
+  $("ssinfo").innerHTML=    (L.length?L.map(I=>{const g=ssCat([...I.species,...I.plants]);return `<article class="sscard" id="ssc-${I.id}" data-ssc="${I.id}"${I.id===ssSel?' aria-current="true"':""}>`+
+    `<header class="ssch"><b class="ssno">${NO.get(I.id)}</b><div class="ssnm"><h3>${esc(I.name)}</h3><small>${esc(I.en)}</small></div><div class="sstags">${I.type?`<span class="sstag">${esc(I.type)}</span>`:""}${I.later?`<span class="sstag sslater"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.4" rx="1.8" fill="currentColor"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>8 座后开放</span>`:""}</div></header>`+
+    ["鱼","海岸生物","昆虫","植物","作物","矿石"].filter(c=>g[c]).map(c=>`<div class="k">${c} · ${g[c].length}</div>${ssChips(g[c])}`).join("")+`</article>`}).join(""):`<p class="ssempty">没有符合搜索的星屿。</p>`);
+}
+$("ssq").value=st.ssq||"";$("ssq").addEventListener("input",e=>{st.ssq=e.target.value;save();drawSS()});
+document.addEventListener("click",e=>{
+  const hb=e.target.closest(".sshelp"),tip=document.querySelector("#ssmap .sstip");
+  if(tip&&!e.target.closest(".sstip")){const open=!!hb&&tip.hidden;tip.hidden=!open;document.querySelector("#ssmap .sshelp").setAttribute("aria-expanded",open)}
+  if(hb)return;
+  const tab=e.target.closest("[data-ssr]");if(tab){st.ssr=+tab.dataset.ssr;ssSel=null;save();drawSS();return}
+  const pin=e.target.closest("[data-ssi]");if(pin){ssPick(+pin.dataset.ssi,true);return}
+  const card=e.target.closest("[data-ssc]");if(card){ssPick(+card.dataset.ssc,false)}
+});
 function route(){
-  const v=location.hash==="#neighbors"?"neighbors":"recipes";
-  $("v-recipes").hidden=v!=="recipes";$("v-neighbors").hidden=v!=="neighbors";
+  const v=location.hash==="#neighbors"?"neighbors":location.hash==="#starsea"?"starsea":"recipes";
+  $("v-recipes").hidden=v!=="recipes";$("v-neighbors").hidden=v!=="neighbors";$("v-starsea").hidden=v!=="starsea";
   for(const a of document.querySelectorAll(".mi[data-view]"))a.toggleAttribute("aria-current",a.dataset.view===v);
   if(v==="neighbors")drawNb();
+  if(v==="starsea")drawSS();
 }
 addEventListener("hashchange",route);
 route();

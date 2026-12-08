@@ -7,6 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 t = (root / 'src/template.html').read_text()
 d = (root / 'data/recipes.json').read_text().replace('；', '，')
+ss = (root / 'data/starsea.json').read_text()
 nb = (root / 'data/neighbors.json').read_text().replace('；', '，')  # site style: no full-width semicolons
-(root / 'index.html').write_text(t.replace('__DATA__', d).replace('__NB__', nb).replace('__REV__', '1661945'))
+(root / 'index.html').write_text(t.replace('__DATA__', d).replace('__NB__', nb).replace('__SS__', ss).replace('__REV__', '1661945'))
 print('index.html rebuilt')

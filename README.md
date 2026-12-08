@@ -4,6 +4,7 @@
 
 - **友邻图鉴**：公测可邀请入住的友邻，含喜爱礼物、相遇与入住条件、专属菜谱与挚友服、友邻能力、故事、信件与纪念奖励。
 - **菜肴图鉴**：全部 157 道料理，可按类型、难度、原料、料理特效、厨具、材料品质、星系风味、原料数量筛选，支持多种排序。
+- **星海图鉴**：禾夏H83区、塔法T31区的星海地图，标出每座星屿、星门和空间站；列出每座星屿能采集和遇到的生物、开放条件，以及各区可初次偶遇的友邻。
 - 生物、家具、植物图鉴即将上线。
 
 单文件静态页，`index.html` 由模板和数据生成，直接用浏览器打开或部署到 GitHub Pages 即可。
@@ -11,14 +12,20 @@
 ## 目录
 
 ```
-src/template.html        页面模板（样式 + 脚本），占位符 __DATA__ / __NB__ / __REV__
+src/template.html        页面模板（样式 + 脚本），占位符 __DATA__ / __NB__ / __SS__ / __REV__
 data/recipes.json        菜肴数据（scripts/build_data.py 生成）
 data/neighbors.json      友邻数据（scripts/build_neighbors.py 生成）
 data/neighbors_extra.json 手动补充的友邻资料（自我介绍、好感/反感类别、故事标题）
+data/starsea.json        星海数据（scripts/build_starsea.py 生成）
+data/starsea_map.json    星海地图点位：星屿、星门、空间站坐标
 assets/dishes/           菜肴图标
 assets/neighbors/        友邻头像与立绘
 assets/items/            礼物、挚友服图标
 assets/fonts/            HarmonyOS Sans SC Bold 及其许可协议
+assets/species/          星海生物、植物图标
+assets/starsea/          星海地图底图、背景、星星、星屿/星门/空间站图标
+data/starsea/            星海地图陆地轮廓蒙版
+docs/starsea-map-style.md 星海地图样式说明
 ```
 
 ## 重新生成
@@ -26,6 +33,8 @@ assets/fonts/            HarmonyOS Sans SC Bold 及其许可协议
 ```
 python3 scripts/build_data.py cooking.json data/recipes.json              # 更新菜肴数据
 python3 scripts/build_neighbors.py neighbors.json data/neighbors.json     # 更新友邻数据
+python3 scripts/build_starsea.py starsea.json data/starsea.json           # 更新星海数据
+python3 scripts/render_starsea.py                                         # 重新绘制星海地图（样式见 docs/starsea-map-style.md）
 python3 scripts/build.py                                                  # 生成 index.html
 ```
 
