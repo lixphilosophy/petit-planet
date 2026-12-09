@@ -51,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .q{flex:1 1 260px;min-height:44px;border:2px solid var(--line);border-radius:99px;background:var(--sheet);padding:0 16px;font-size:16px}
 .fb{min-height:40px;border:2px solid var(--line);border-radius:99px;background:var(--sheet);padding:0 14px;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.fb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6}
+.fb::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);opacity:.6;margin-left:4px}
 .fb[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .fb[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
 .fb b{background:var(--honey);color:var(--ink);border-radius:99px;font-size:12px;padding:0 7px;min-width:20px;text-align:center}
@@ -215,7 +215,7 @@ dialog{border:0;border-radius:32px;background:var(--sheet);box-shadow:none}
 
 /* ===== 官方助手 App 风格 ===== */
 :root{--paper:#f1ecdc;--sheet:#fbf7e8;--chip:#efe7d2;--ink:#4a3b30;--mute:#b29a74;--line:#e4dac2;--brown:#5a4c42;--gold:#c9a23c;--honey:#f6d46e;--honey2:#e8b94a}
-.main,body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%23ebe3ca' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M50 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3Cpath d='M190 130l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.main,body{background:var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='260'%20height='220'%20viewBox='0%200%20260%20220'%3E%3Cg%20fill='%23ebe3ca'%20stroke='%23ebe3ca'%20stroke-width='3'%20stroke-linejoin='round'%3E%3Cpath%20transform='rotate%28-14%2050%2054%29'%20d='M50%2040l5%2011%2012%201-9%208%203%2012-11-6-11%206%203-12-9-8%2012-1z'/%3E%3Cpath%20transform='rotate%28-14%20190%20141%29'%20d='M190%20130l4%208%209%201-7%206%202%209-8-5-8%205%202-9-7-6%209-1z'/%3E%3C/g%3E%3C/svg%3E") repeat}
 .filters,.card,.pop:not(.wide) .x{background:var(--sheet)}
 .fr{border-top:0;background-image:radial-gradient(circle,#d8ccb0 1.3px,transparent 1.6px);background-size:9px 3px;background-repeat:repeat-x;background-position:0 0}
 .fr:first-child{background:none}
@@ -350,6 +350,7 @@ dialog.wide{width:min(900px,95vw)}
 .ncard .iic,.iic{width:20px;height:20px;object-fit:contain;flex:none;margin-left:-4px}
 .chips span,.chips button{display:inline-flex;align-items:center;gap:4px}
 .nlove span{max-width:calc(50% - 3px);min-width:0}
+.sschips .flink{cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--honey2)}
 .nlove .flink{cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--honey2)}
 .nlove .more{color:var(--mute);font-weight:700}
 .nlove em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -397,6 +398,12 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .nicons{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .ftile:hover{box-shadow:0 0 0 2.5px var(--honey2)}
 .ftile img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
+.pqb{color:#2f7fb0}.pqz{color:var(--purple)}.pqj{color:var(--gold)}
+.ftile.b{box-shadow:inset 0 0 0 2.5px #8fb9d8}
+.pstg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pstg span{display:grid;justify-items:center;gap:2px;font-size:12px;min-width:56px}.pstg img{width:44px;height:44px;object-fit:contain}.pnoimg{width:44px;height:44px}.fdg ul{margin:0;padding-left:1.2em}.fdg li+li{margin-top:2px}.pstg+ul,.pstg+.psrc{margin-top:10px!important}
+.pstg i{display:grid;color:#8d7a68;margin-bottom:16px}.pstg i svg{width:8px;height:11px;display:block}
+.pgrp{margin-top:18px}.pgrp:first-child{margin-top:4px}.pgrp h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 14px;padding-bottom:6px;background-image:radial-gradient(circle,#d8ccb0 1.3px,transparent 1.6px);background-size:9px 3px;background-repeat:repeat-x;background-position:0 100%}.pgrp h3 i{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
+.psrc{font-size:14px;margin-top:8px!important}
 .fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .dg .fico{width:84px;height:84px}
 .fen{font-size:14px;color:var(--mute);margin-top:4px}
@@ -519,7 +526,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
     <a class="mi" href="#neighbors" data-view="neighbors"><span class="ni"><svg viewBox="0.50 -0.30 31 31" aria-hidden="true"><path d="M7 9.5 9.5 4.5l4.2 4M25 9.5 22.5 4.5l-4.2 4" fill="#4f4038" stroke="#4f4038" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="11" ry="9.5" fill="#4f4038"/><circle cx="11.6" cy="16.5" r="1.7" fill="#e8dfc8"/><circle cx="20.4" cy="16.5" r="1.7" fill="#e8dfc8"/><path d="M14.4 20.4c.9.9 2.3.9 3.2 0" fill="none" stroke="#e8dfc8" stroke-width="1.5" stroke-linecap="round"/></svg></span>友邻图鉴</a>
     <a class="mi" href="#recipes" data-view="recipes" aria-current="page"><span class="ni"><svg viewBox="2.5 2.5 27 27" aria-hidden="true"><path d="M15.33 5.52 15.70 5.49 16.06 5.50 16.43 5.54 16.80 5.61 17.16 5.70 17.53 5.82 17.90 5.96 18.26 6.09 18.63 6.17 19.00 6.23 19.36 6.27 19.73 6.35 20.16 6.50 20.52 6.67 20.89 6.89 21.25 7.16 21.59 7.47 21.90 7.81 22.18 8.17 22.50 8.54 22.85 8.88 23.20 9.22 23.52 9.58 23.76 9.95 23.88 10.31 23.83 10.72 23.60 11.00 23.27 11.15 22.91 11.23 22.54 11.27 22.17 11.31 21.81 11.34 21.44 11.37 21.07 11.40 20.71 11.42 20.34 11.45 19.97 11.47 19.61 11.47 19.18 11.47 18.81 11.47 18.45 11.49 18.08 11.51 17.71 11.53 17.35 11.53 16.98 11.53 16.61 11.53 16.25 11.53 15.88 11.53 15.51 11.53 15.15 11.53 14.78 11.53 14.35 11.53 13.98 11.53 13.62 11.54 13.25 11.54 12.88 11.55 12.52 11.58 12.15 11.59 11.78 11.59 11.42 11.57 11.05 11.54 10.68 11.54 10.32 11.53 9.95 11.50 9.52 11.44 9.16 11.36 8.79 11.22 8.45 10.99 8.22 10.67 8.17 10.31 8.29 9.95 8.56 9.59 8.91 9.25 9.25 8.90 9.54 8.54 9.79 8.17 10.07 7.81 10.45 7.39 10.81 7.07 11.17 6.83 11.54 6.65 11.91 6.51 12.27 6.41 12.64 6.34 13.01 6.29 13.37 6.21 13.74 6.09 14.11 5.92 14.47 5.74 14.84 5.61 15.27 5.53Z M14.72 12.54 15.08 12.52 15.45 12.51 15.82 12.51 16.18 12.51 16.55 12.51 16.92 12.51 17.28 12.51 17.65 12.51 18.02 12.52 18.38 12.55 18.75 12.57 19.12 12.57 19.48 12.58 19.85 12.61 20.22 12.63 20.58 12.66 20.95 12.70 21.32 12.75 21.69 12.80 22.05 12.85 22.48 12.90 22.85 12.95 23.21 13.01 23.58 13.08 23.95 13.17 24.31 13.28 24.68 13.38 25.05 13.51 25.41 13.64 25.78 13.81 26.14 14.04 26.47 14.36 26.72 14.71 26.87 15.08 26.96 15.45 27.00 15.81 27.00 16.18 26.98 16.55 26.93 16.91 26.86 17.28 26.78 17.65 26.65 18.07 26.52 18.44 26.39 18.81 26.25 19.17 26.09 19.54 25.91 19.91 25.70 20.27 25.47 20.64 25.22 21.01 24.96 21.37 24.65 21.73 24.31 22.07 23.95 22.41 23.58 22.74 23.21 23.03 22.85 23.29 22.48 23.52 22.11 23.74 21.75 23.93 21.38 24.11 21.04 24.33 20.77 24.69 20.64 25.04 20.45 25.38 20.15 25.66 19.79 25.87 19.42 26.02 19.06 26.14 18.69 26.24 18.32 26.34 17.96 26.41 17.59 26.47 17.22 26.50 16.86 26.51 16.49 26.51 16.12 26.51 15.76 26.51 15.39 26.51 15.02 26.51 14.66 26.50 14.29 26.48 13.92 26.43 13.50 26.34 13.13 26.24 12.76 26.13 12.40 25.98 12.03 25.79 11.67 25.53 11.35 25.21 11.08 24.86 10.82 24.52 10.49 24.25 10.13 24.03 9.77 23.81 9.40 23.60 9.03 23.37 8.67 23.11 8.30 22.83 7.94 22.52 7.60 22.17 7.26 21.80 6.92 21.44 6.63 21.07 6.35 20.64 6.14 20.27 5.95 19.91 5.76 19.54 5.60 19.17 5.46 18.81 5.32 18.44 5.20 18.07 5.12 17.71 5.07 17.34 5.02 16.97 5.00 16.61 5.00 16.24 5.00 15.87 5.01 15.51 5.05 15.14 5.18 14.78 5.41 14.44 5.74 14.17 6.10 13.97 6.47 13.80 6.89 13.64 7.26 13.52 7.63 13.41 7.99 13.31 8.36 13.23 8.73 13.17 9.09 13.10 9.46 13.03 9.83 12.95 10.19 12.88 10.56 12.83 10.93 12.80 11.30 12.77 11.66 12.76 12.03 12.74 12.40 12.71 12.76 12.68 13.13 12.65 13.50 12.62 13.86 12.59 14.23 12.57 14.66 12.55Z" fill="#4f4038" fill-rule="evenodd"/></svg></span>菜肴图鉴</a>
     <span class="mi soon"><span class="ni"><svg viewBox="2.5 2.5 27 27" aria-hidden="true"><path d="M12.33 9.73 12.66 9.68 12.99 9.69 13.32 9.73 13.66 9.76 13.99 9.81 14.32 9.86 14.65 9.91 14.98 9.94 15.31 9.96 15.64 10.01 15.98 10.09 16.31 10.17 16.64 10.25 16.97 10.31 17.30 10.39 17.63 10.49 18.02 10.61 18.35 10.73 18.68 10.85 19.01 10.95 19.35 11.06 19.68 11.20 20.01 11.36 20.34 11.54 20.67 11.72 21.00 11.90 21.34 12.09 21.67 12.29 22.00 12.43 22.33 12.39 22.63 12.19 22.86 11.88 23.11 11.50 23.33 11.17 23.61 10.89 23.93 10.76 24.18 10.91 24.30 11.22 24.37 11.55 24.45 11.88 24.56 12.22 24.67 12.55 24.81 12.88 24.97 13.21 25.16 13.54 25.39 13.87 25.66 14.20 25.98 14.54 26.36 14.91 26.69 15.19 26.95 15.48 26.97 15.78 26.74 16.00 26.42 16.11 26.09 16.17 25.76 16.19 25.42 16.17 25.09 16.13 24.76 16.07 24.43 15.95 24.10 15.84 23.77 15.80 23.43 15.87 23.11 16.07 22.77 16.42 22.56 16.75 22.36 17.08 22.14 17.41 21.92 17.74 21.70 18.07 21.44 18.40 21.15 18.73 20.86 19.06 20.55 19.36 20.23 19.63 19.90 19.90 19.57 20.16 19.25 20.42 19.05 20.72 19.11 21.02 19.32 21.34 19.26 21.64 19.01 21.88 18.68 22.06 18.35 22.18 18.02 22.25 17.69 22.27 17.36 22.26 17.03 22.23 16.69 22.19 16.36 22.13 16.03 22.08 15.70 22.10 15.37 22.16 15.04 22.20 14.71 22.24 14.32 22.27 13.99 22.30 13.66 22.32 13.32 22.30 12.99 22.26 12.66 22.21 12.33 22.14 12.00 22.08 11.67 22.03 11.34 21.98 11.00 21.90 10.67 21.79 10.36 21.63 10.13 21.38 10.09 21.06 10.23 20.72 10.56 20.34 10.87 20.01 11.12 19.67 11.32 19.34 11.53 19.01 11.72 18.68 11.89 18.35 12.03 18.02 12.17 17.69 12.30 17.35 12.40 17.02 12.47 16.69 12.53 16.36 12.62 16.03 12.69 15.70 12.71 15.36 12.72 14.98 12.72 14.65 12.72 14.32 12.72 13.98 12.71 13.65 12.68 13.32 12.66 12.99 12.61 12.66 12.53 12.33 12.42 11.99 12.31 11.66 12.20 11.33 12.07 11.00 11.96 10.67 11.91 10.34 11.98 10.02 12.28 9.75Z M10.18 9.83 10.51 9.85 10.83 9.95 11.12 10.19 11.34 10.50 11.55 10.83 11.76 11.17 11.90 11.50 11.98 11.83 12.06 12.16 12.15 12.49 12.21 12.82 12.22 13.16 12.24 13.49 12.27 13.87 12.27 14.20 12.27 14.54 12.27 14.87 12.24 15.20 12.19 15.53 12.15 15.86 12.09 16.19 12.02 16.53 11.94 16.86 11.83 17.19 11.69 17.52 11.52 17.85 11.35 18.24 11.20 18.57 11.01 18.90 10.83 19.23 10.62 19.56 10.37 19.88 10.09 20.18 9.78 20.49 9.46 20.74 9.13 20.87 8.79 20.90 8.46 20.82 8.13 20.68 7.80 20.50 7.41 20.25 7.08 20.01 6.75 19.75 6.42 19.47 6.09 19.17 5.78 18.85 5.50 18.51 5.25 18.18 5.08 17.85 5.00 17.52 5.03 17.19 5.18 16.86 5.44 16.54 5.81 16.23 6.14 16.01 6.47 15.76 6.80 15.50 7.10 15.20 7.25 14.87 7.19 14.54 6.97 14.20 6.72 13.87 6.46 13.54 6.22 13.21 6.03 12.88 5.89 12.55 5.84 12.22 5.92 11.83 6.12 11.51 6.42 11.24 6.75 11.02 7.08 10.82 7.41 10.65 7.74 10.51 8.08 10.36 8.41 10.25 8.74 10.15 9.07 10.07 9.40 9.99 9.73 9.90 10.12 9.83Z M9.68 11.94 9.84 11.91 10.01 11.91 10.23 11.98 10.38 12.09 10.55 12.28 10.62 12.44 10.64 12.66 10.61 12.82 10.53 12.99 10.38 13.19 10.23 13.31 10.01 13.40 9.84 13.41 9.63 13.37 9.47 13.30 9.33 13.18 9.21 12.99 9.16 12.82 9.16 12.60 9.20 12.44 9.31 12.23 9.43 12.09 9.63 11.96Z" fill="#4f4038" fill-rule="evenodd"/></svg></span>生物图鉴<i>即将上线</i></span>
-    <span class="mi soon"><span class="ni"><svg viewBox="3.20 3.00 27 27" aria-hidden="true"><path d="M15.6 28.4c-1.3-1.6-1.6-4-1.2-6.4.3-1.8.6-3.2.5-4.8" fill="none" stroke="#4f4038" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 17.6C10 17.8 6.2 14.6 5.4 9.4c4.6-.2 8.4 3.2 9 8.2Z" fill="#4f4038"/><path d="M14.8 17.6c1.4-5.8 6.8-9.4 13.2-9.2-1 5.8-6.8 9.6-13.2 9.2Z" fill="#4f4038"/><path d="M15.2 12.8c-1.3-3.2.1-6.8 2.8-8.2 1.3 3.2-.1 6.6-2.8 8.2Z" fill="#4f4038"/></svg></span>植物图鉴<i>即将上线</i></span>
+    <a class="mi" href="#plants" data-view="plants"><span class="ni"><svg viewBox="3.20 3.00 27 27" aria-hidden="true"><path d="M15.6 28.4c-1.3-1.6-1.6-4-1.2-6.4.3-1.8.6-3.2.5-4.8" fill="none" stroke="#4f4038" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 17.6C10 17.8 6.2 14.6 5.4 9.4c4.6-.2 8.4 3.2 9 8.2Z" fill="#4f4038"/><path d="M14.8 17.6c1.4-5.8 6.8-9.4 13.2-9.2-1 5.8-6.8 9.6-13.2 9.2Z" fill="#4f4038"/><path d="M15.2 12.8c-1.3-3.2.1-6.8 2.8-8.2 1.3 3.2-.1 6.6-2.8 8.2Z" fill="#4f4038"/></svg></span>植物图鉴</a>
     <a class="mi" href="#furniture" data-view="furniture"><span class="ni"><svg viewBox="2.5 2.5 27 27" aria-hidden="true"><path d="M15.02 5.45 15.49 5.38 15.97 5.35 16.51 5.35 16.99 5.39 17.47 5.47 18.01 5.59 18.49 5.72 19.03 5.93 19.44 6.26 19.59 6.70 19.35 7.24 18.91 7.71 18.40 8.22 17.99 8.69 17.68 9.16 17.46 9.70 17.38 10.18 17.36 10.72 17.38 11.20 17.44 11.69 17.55 12.22 17.73 12.71 18.01 13.24 18.34 13.72 18.76 14.17 19.28 14.61 19.76 14.91 20.30 15.15 20.78 15.26 21.26 15.32 21.80 15.33 22.28 15.26 22.82 15.09 23.30 14.84 23.77 14.51 24.22 14.02 24.51 13.55 24.80 13.01 25.11 12.58 25.52 12.36 26.02 12.50 26.37 12.89 26.62 13.42 26.77 13.90 26.89 14.38 27.03 14.92 27.15 15.40 27.25 15.88 27.28 16.42 27.27 16.90 27.24 17.44 27.19 17.91 27.12 18.38 27.01 18.90 26.89 19.36 26.74 19.87 26.58 20.32 26.40 20.77 26.19 21.27 25.96 21.73 25.68 22.23 25.41 22.68 25.11 23.12 24.73 23.62 24.35 24.07 23.87 24.58 23.44 24.99 22.99 25.37 22.50 25.75 22.06 26.04 21.56 26.35 21.12 26.59 20.67 26.80 20.17 27.02 19.72 27.18 19.21 27.35 18.74 27.47 18.28 27.57 17.76 27.66 17.29 27.72 16.76 27.76 16.28 27.78 15.79 27.77 15.24 27.74 14.74 27.69 14.16 27.60 13.65 27.49 13.12 27.35 12.52 27.16 11.98 26.96 11.37 26.68 10.81 26.39 10.26 26.07 9.64 25.65 9.08 25.21 8.54 24.73 7.99 24.17 7.56 23.66 7.12 23.08 6.77 22.55 6.45 22.00 6.14 21.39 5.91 20.85 5.68 20.24 5.52 19.69 5.38 19.15 5.26 18.53 5.18 17.98 5.13 17.39 5.11 16.85 5.11 16.32 5.15 15.73 5.21 15.22 5.30 14.64 5.41 14.14 5.54 13.64 5.71 13.09 5.89 12.61 6.12 12.09 6.35 11.62 6.60 11.15 6.93 10.62 7.24 10.17 7.62 9.68 8.00 9.25 8.41 8.82 8.95 8.33 9.44 7.92 10.00 7.51 10.49 7.19 10.97 6.91 11.50 6.63 11.98 6.41 12.51 6.19 12.97 6.01 13.43 5.86 13.96 5.71 14.43 5.58 14.96 5.46Z" fill="#4f4038"/><path d="M11.9 16.3Q13.6 15.9 14.9 14.2" fill="none" stroke="#e8dfc8" stroke-width="1.25" stroke-linecap="round"/></svg></span>家具图鉴</a>
     <span class="mi soon"><span class="ni"><svg viewBox="2.5 2.5 27 27" aria-hidden="true"><path d="M19.98 7.00 20.45 7.00 20.97 7.11 21.43 7.25 21.95 7.43 22.41 7.65 22.93 7.92 23.45 8.16 23.92 8.36 24.44 8.59 24.90 8.81 25.42 9.07 25.94 9.35 26.40 9.62 26.85 10.04 27.00 10.49 26.83 11.01 26.40 11.48 25.94 11.90 25.42 12.40 24.96 12.87 24.47 13.39 24.16 13.91 24.13 14.37 24.23 14.89 24.35 15.35 24.48 15.87 24.62 16.39 24.75 16.86 24.88 17.38 24.98 17.84 25.11 18.36 25.23 18.88 25.33 19.34 25.48 19.86 25.62 20.33 25.74 20.85 25.84 21.37 25.96 21.83 26.13 22.35 26.21 22.81 26.21 23.33 26.10 23.85 25.80 24.22 25.30 24.44 24.84 24.57 24.32 24.68 23.80 24.77 23.34 24.83 22.82 24.88 22.35 24.91 21.83 24.95 21.31 24.97 20.85 25.00 20.33 25.01 19.87 25.00 19.37 24.93 19.23 24.63 19.58 24.36 20.10 24.22 20.56 24.13 21.08 24.01 21.60 23.91 22.07 23.86 22.59 23.82 23.05 23.77 23.56 23.73 23.91 23.61 23.72 23.45 23.22 23.36 22.76 23.30 22.24 23.31 21.72 23.42 21.26 23.49 20.74 23.51 20.27 23.54 19.75 23.58 19.23 23.64 18.77 23.72 18.25 23.82 17.79 23.92 17.27 24.01 16.80 24.09 16.28 24.17 15.76 24.25 15.30 24.33 14.78 24.44 14.32 24.53 13.80 24.58 13.28 24.64 12.81 24.67 12.29 24.72 11.83 24.76 11.31 24.78 10.79 24.78 10.33 24.79 9.81 24.81 9.34 24.79 8.82 24.76 8.30 24.69 7.84 24.52 7.32 24.21 6.90 23.79 6.62 23.27 6.53 22.75 6.52 22.29 6.56 21.77 6.62 21.31 6.75 20.79 6.90 20.27 7.00 19.80 7.08 19.28 7.16 18.82 7.30 18.30 7.43 17.78 7.53 17.32 7.63 16.80 7.73 16.34 7.84 15.81 7.93 15.29 8.00 14.83 7.96 14.31 7.68 13.85 7.20 13.33 6.68 12.87 6.22 12.48 5.70 12.02 5.28 11.59 5.01 11.07 5.11 10.56 5.48 10.18 5.99 9.84 6.45 9.58 6.97 9.28 7.49 9.01 7.96 8.77 8.48 8.51 8.94 8.26 9.46 7.99 9.98 7.73 10.44 7.52 10.96 7.34 11.43 7.27 11.95 7.26 12.47 7.29 12.93 7.36 13.45 7.46 13.91 7.53 14.43 7.55 14.95 7.59 15.42 7.60 15.94 7.60 16.40 7.59 16.92 7.55 17.44 7.50 17.90 7.43 18.42 7.33 18.88 7.23 19.41 7.10 19.93 7.01Z" fill="#4f4038"/></svg></span>服饰图鉴<i>即将上线</i></span>
     <a class="mi" href="#starsea" data-view="starsea"><span class="ni"><svg viewBox="1.75 -0.9 31 31" aria-hidden="true"><circle cx="14.3" cy="2.8" r="1.6" fill="#4f4038"/><path d="M8.11 5.46 A2.48 2.48 0 0 1 12.33 7.52 A2.48 2.48 0 0 1 11.68 12.18 A2.48 2.48 0 0 1 7.05 13.00 A2.48 2.48 0 0 1 4.84 8.84 A2.48 2.48 0 0 1 8.11 5.46Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.50 5.20 L21.62 6.76 L23.45 7.34 L22.31 8.89 L22.32 10.81 L20.50 10.20 L18.68 10.81 L18.69 8.89 L17.55 7.34 L19.38 6.76Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.6 18.4C9 16.6 18 14.2 28.2 13.4" fill="none" stroke="#4f4038" stroke-width="1.7" stroke-linecap="round"/><path d="M3.2 20.6C10 19.8 18 17.4 26.2 16.8C26.4 19.6 23 22.4 18.6 24.6C14.6 26.6 9.6 27.6 6.6 25.4C5 24.2 4.4 22.6 3.2 20.6Z" fill="#4f4038" stroke="#4f4038" stroke-width="1" stroke-linejoin="round"/><path d="M3.8 21.4C6.6 21.8 8.6 22.1 10.8 22" fill="none" stroke="#e8dfc8" stroke-width=".9" stroke-linecap="round"/><circle cx="29.6" cy="15" r="1.6" fill="#4f4038"/><rect x="27.9" y="17.1" width="3.8" height="5.4" rx="1.6" fill="#4f4038"/></svg></span>星海图鉴</a>
@@ -597,6 +604,33 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
   </div></div>
   <div class="grid ngrid" id="nlist"></div>
 </section>
+<section class="sheet" id="v-plants" hidden>
+  <div class="stick"><div class="top">
+    <div class="act" id="pact"></div>
+    <div class="sortw"><button class="sbtn" id="psbtn" aria-haspopup="true" aria-expanded="false"><span id="pslabel">默认顺序 / 正序</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4v15M3.5 15.5 7 19l3.5-3.5M17 20V5M13.5 8.5 17 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="smenu" id="psmenu" hidden>
+        <button class="sk" data-psk="df">默认顺序</button>
+        <button class="sk" data-psk="nm">名称</button>
+        <button class="sk" data-psk="q">品质</button>
+        <div class="sdir"><button data-psd="d"><i></i>正序</button><button data-psd="a"><i></i>反序</button></div>
+      </div></div>
+    <button class="fsw" id="pgsw" role="switch" aria-checked="false">分组<span class="fswt"><i></i></span></button>
+    <button class="fsw" id="psw" role="switch" aria-checked="false">仅显示图标<span class="fswt"><i></i></span></button>
+    <div class="tool"><input class="q" id="pq" type="search" placeholder="搜植物名、花种或种子" autocomplete="off"></div>
+  </div>
+  <div class="filters">
+    <div class="fr"><span class="fl">类型</span><div class="opts" id="pFc"></div></div>
+    <div class="fr"><span class="fl">更多</span><div class="dds">
+      <div class="dd"><button class="fb" data-ff data-pp="q" data-dd="pqual" data-l="品质" aria-expanded="false">品质</button>
+      <div class="pop" id="d-pqual" hidden><div class="opts" id="pFq"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-pp="rg" data-dd="preg" data-l="地区" aria-expanded="false">地区</button>
+      <div class="pop" id="d-preg" hidden><div class="opts" id="pFr"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-pp="kind" data-dd="pkind" data-l="花种" aria-expanded="false">花种</button>
+      <div class="pop" id="d-pkind" hidden><div class="opts" id="pFk"></div></div></div>
+    </div></div>
+  </div></div>
+  <div id="plist"></div>
+</section>
 <section class="sheet" id="v-furniture" hidden>
   <div class="stick"><div class="top">
     <div class="act" id="fact"></div>
@@ -648,6 +682,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
 <dialog id="cpdlg"><div class="dg"><h2>版权声明</h2>
 <p>© 米哈游版权所有。本站使用的《星布谷地》游戏素材的权利归米哈游所有，其他内容的相关权利、利益均归各自所有者享有。</p>
 <p>本站为玩家自制的非商业资料站，与游戏开发商和发行商无关，未获官方赞助或认可。内容以游戏内为准。</p>
+<p>本站内容未经授权，禁止转载。</p>
 <p>本站使用 HarmonyOS Sans 字体，版权归华为终端有限公司所有，依 <a href="assets/fonts/LICENSE.txt" target="_blank" rel="noopener">HarmonyOS Sans Fonts License Agreement</a> 使用。</p>
 <button class="xbtn" id="cpx" aria-label="关闭" autofocus><svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></dialog>
 <script>
@@ -716,7 +751,7 @@ function drawSide(){
     const items=l.filter(i=>(!iq||i.includes(iq))&&ALL.some(r=>r.names.includes(i)));
     if(!items.length)return"";
     return `<div><div class="fam">${f}</div><div class="opts">${items.map(i=>{const k=count("ing",r=>r.names.includes(i));const on=st.ing.includes(i);
-      return `<button class="o" data-k="ing" data-v="${esc(i)}" aria-pressed="${on}" ${!k&&!on?"disabled":""}><span class="dot" style="--dc:${c}"></span>${esc(i)}<i>${k}</i></button>`}).join("")}</div></div>`}).join("")||`<div class="fam">没有这个原料</div>`;
+      const m=INGIC&&INGIC[i],ic=m&&(m.b||m[""]);return `<button class="o" data-k="ing" data-v="${esc(i)}" aria-pressed="${on}" ${!k&&!on?"disabled":""}>${ic?`<img class="iic" src="${ic}" alt="" loading="lazy">`:`<span class="dot" style="--dc:${c}"></span>`}${esc(i)}<i>${k}</i></button>`}).join("")}</div></div>`}).join("")||`<div class="fam">没有这个原料</div>`;
   const n={ing:st.ing.length,fx:st.fx.length+(st.tier?1:0),app:st.app.length,q:st.q.length,fl:st.fl.length,nb:st.nb.length};
   for(const b of document.querySelectorAll(".fb:not([data-ff])"))b.innerHTML=esc(b.dataset.l)+(n[b.dataset.dd]?`<b>${n[b.dataset.dd]}</b>`:"");
 }
@@ -733,9 +768,11 @@ const IC={
  coin:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="#e9b949" stroke="#b9862a" stroke-width="1.3"/><circle cx="8" cy="8" r="4" fill="none" stroke="#fff3c4" stroke-width="1.1" opacity=".8"/></svg>',
  gem:'<svg viewBox="0 0 16 16"><path d="M4.2 2.5h7.6L15 6.2 8 14 1 6.2Z" fill="currentColor"/><path d="M1 6.2h14M5.6 2.5 8 14l2.4-11.5" fill="none" stroke="#fffcf2" stroke-width=".9" opacity=".6"/></svg>'};
 const ico=r=>`<span class="ico ${r.q}"><img src="assets/dishes/${+r.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElementNS('http://www.w3.org/2000/svg','svg'),{innerHTML:'<use href=&quot;#t-${esc(r.c)}&quot;/>'}))"></span>`;
+let INGIC=null;   /* filled by the plant atlas code: ingredient name -> {"":src,z:src,j:src} */
+const ingIc=x=>{const m=INGIC&&INGIC[x.n];const s=m&&(m[x.q]||m[""]);return s?`<img class="iic" src="${s}" alt="" loading="lazy">`:`<span class="dot" style="--dc:${FOF[x.n]||"#999"}"></span>`};
 function ingHtml(r){
   if(!r.ing.length)return `<span class="plus">无需原料</span>`;
-  return r.ing.map(x=>`<button class="ing${st.ing.includes(x.n)?" on":""}" data-ing="${esc(x.n)}" title="按「${esc(x.n)}」筛选"><span class="dot" style="--dc:${FOF[x.n]||"#999"}"></span>${esc(x.n)}${x.q?`<em style="--qc:${QC[x.q]}">${x.q==="z"?"紫":"金"}</em>`:""}</button>`).join('<span class="plus">+</span>');
+  return r.ing.map(x=>`<button class="ing${st.ing.includes(x.n)?" on":""}" data-ing="${esc(x.n)}" title="按「${esc(x.n)}」筛选">${ingIc(x)}${esc(x.n)}${x.q?`<em style="--qc:${QC[x.q]}">${x.q==="z"?"紫":"金"}</em>`:""}</button>`).join('<span class="plus">+</span>');
 }
 function card(r){
   const sub=[r.c,r.app].join(" · ");
@@ -782,13 +819,15 @@ function tog(k,v){const a=st[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");
-  if(!t){const fu=e.target.closest("[data-fur]");if(fu){openFur(FUR[+fu.dataset.fur]);return}const fc=e.target.closest("[data-fcard]");if(fc){openFur(FUR[+fc.dataset.fcard]);return}const c=e.target.closest("[data-card]");if(c)openDlg(ALL[+c.dataset.card]);const n=e.target.closest("[data-nb]");if(n)openNb(NB[+n.dataset.nb]);return}
+  if(!t){const rc=e.target.closest("[data-recipe]");if(rc){const r=ALL.find(x=>x.nm===rc.dataset.recipe);if(r){$("dlg").close();openDlg(r)}return}const po=e.target.closest("[data-popen]");if(po){openPlant(PL[+po.dataset.popen]);return}const pc=e.target.closest("[data-pcard]");if(pc){openPlant(PL[+pc.dataset.pcard]);return}const fu=e.target.closest("[data-fur]");if(fu){openFur(FUR[+fu.dataset.fur]);return}const fc=e.target.closest("[data-fcard]");if(fc){openFur(FUR[+fc.dataset.fcard]);return}const c=e.target.closest("[data-card]");if(c)openDlg(ALL[+c.dataset.card]);const n=e.target.closest("[data-nb]");if(n)openNb(NB[+n.dataset.nb]);return}
   if(t.id==="xdlg"){$("dlg").close();return}
   if(t.id==="cpbtn"){$("cpdlg").showModal();return}
   if(t.id==="cpx"){$("cpdlg").close();return}
   if(t.dataset.open){openDlg(ALL[+t.dataset.open]);return}
   if(t.dataset.fopen){openFur(FUR[+t.dataset.fopen]);return}
   if(t.dataset.fur){openFur(FUR[+t.dataset.fur]);return}
+  if(t.dataset.popen){openPlant(PL[+t.dataset.popen]);return}
+  if(t.dataset.pk||t.dataset.prk||t.dataset.psk||t.dataset.psd||t.id==="pgsw"||t.id==="pclr"||t.id==="psbtn"||t.id==="psw"){plantClick(t);return}
   if(t.dataset.nbo){openNb(NB[+t.dataset.nbo]);return}
   if(t.id==="rsw"){st.ico=!st.ico;drawList();save();return}
   if(t.id==="nsw"){st.nico=!st.nico;drawNb();save();return}
@@ -810,12 +849,12 @@ document.addEventListener("click",e=>{
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("cpdlg").addEventListener("click",e=>{if(e.target===$("cpdlg"))$("cpdlg").close()});
 function closeD(){for(const b of document.querySelectorAll(".fb")){b.setAttribute("aria-expanded","false");$("d-"+b.dataset.dd).hidden=true}}
-function closeS(){for(const k of ["","f"]){$(k+"smenu").hidden=true;$(k+"sbtn").setAttribute("aria-expanded","false")}}
+function closeS(){for(const k of ["","f","p"]){$(k+"smenu").hidden=true;$(k+"sbtn").setAttribute("aria-expanded","false")}}
 function closeH(){$("hpop").hidden=true;$("hbtn").setAttribute("aria-expanded","false")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dlg").open){closeH();closeD();closeS()}});
 document.addEventListener("click",e=>{
   const p=e.composedPath(),inn=c=>p.some(n=>n.classList&&n.classList.contains(c));
-  const open=[["help",!$("hpop").hidden,closeH],["sortw",!$("smenu").hidden||!$("fsmenu").hidden,closeS],["dd",[...document.querySelectorAll(".pop")].some(x=>!x.hidden),closeD]];
+  const open=[["help",!$("hpop").hidden,closeH],["sortw",!$("smenu").hidden||!$("fsmenu").hidden||!$("psmenu").hidden,closeS],["dd",[...document.querySelectorAll(".pop")].some(x=>!x.hidden),closeD]];
   let shut=false;for(const [c,o,f] of open)if(o&&!inn(c)){f();shut=true}
   if(shut&&!open.some(([c])=>inn(c))){e.stopPropagation();e.preventDefault()}
 },true);
@@ -852,9 +891,15 @@ const TI={
 "原料":S('<path d="M1.6 6.6h12.8l-1.4 6.2c-.2.8-.8 1.4-1.6 1.4H4.6c-.8 0-1.4-.6-1.6-1.4Z"/><path d="M4.4 6.6 6.6 2.4M11.6 6.6 9.4 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'),
 "熟练度":S('<rect x="1.8" y="9" width="3.2" height="5.2" rx="1"/><rect x="6.4" y="5.8" width="3.2" height="8.4" rx="1"/><rect x="11" y="2" width="3.2" height="12.2" rx="1"/>'),
 "纪念奖励":S('<rect x="1.8" y="5.4" width="12.4" height="3" rx="1"/><rect x="2.8" y="8.4" width="10.4" height="5.8" rx="1.2"/><path d="M8 5.4v8.8" stroke="#fbf7e8" stroke-width="1.3"/><path d="M8 5.2C6.8 2.8 4.4 3 4.8 4.4 5.1 5.4 8 5.2 8 5.2Zm0 0c1.2-2.4 3.6-2.2 3.2-.8C10.9 5.4 8 5.2 8 5.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>')};
-const ITEMI=new Set(["专业放映机", "丰年挚友服", "得闲茶炉", "成熟气质挚友服", "手作虎斑猫玩偶", "拾穗麦草垛", "无量度人挚友服", "时尚黑猫眼墨镜", "有电充电桩", "杂草", "果果乐实验箱", "桃林侠风木人桩", "桃林侠风梅花桩", "毛绒天空玩偶", "沙野远旅挚友服", "泊光充能书柜", "泊光启航氛围灯", "流金石", "浅黄循环回收箱", "牛油果", "牧流云制帽箱", "独角仙", "眠月睡袍", "破洞有理挚友服", "竹子", "笔记本电脑", "红穗侠风挚友服", "绵云挚友服", "航路巡查挚友服", "苹果", "萌草挚友服", "落日原风滚草", "迎客松种子", "野趣犬屋", "雅克想象挚友服", "骄阳橙运动鞋", "鹤长生书法组", "黄花仙人球盆栽", "黄金大兜丸雕像"]);
+const ITEMI=new Set(["一叶竹溪", "专业放映机", "丰年挚友服", "云中仙鹤浴帽", "云中仙鹤浴袍", "云中仙鹤羽扇", "云霞织崖", "仙鹤凌云", "冬日雪宴发饰", "冬日雪宴裙", "冬日雪宴鞋", "咏春流水", "奇迹星铃", "小海哨", "得闲茶炉", "成熟气质挚友服", "手作虎斑猫玩偶", "拾穗麦草垛", "无量度人挚友服", "时尚黑猫眼墨镜", "有电充电桩", "杂草", "果果乐实验箱", "桃林侠风木人桩", "桃林侠风梅花桩", "毛绒天空玩偶", "沙野远旅挚友服", "泊光充能书柜", "泊光启航氛围灯", "流金石", "浅黄循环回收箱", "爪迹星印", "牛油果", "牧流云制帽箱", "独角仙", "眠月睡袍", "眠角落云", "破洞有理挚友服", "碎钱", "竹子", "笔记本电脑", "红穗侠风挚友服", "绘羽连星", "绵云挚友服", "航路巡查挚友服", "苹果", "茸茸绿礁", "萌草挚友服", "萤泽石崖", "落日原风滚草", "辉晶手套", "辉晶矿帽", "辉晶镐斧", "迎客松种子", "野趣犬屋", "闻声星印", "雅克想象挚友服", "露芽", "骄阳橙运动鞋", "鹤长生书法组", "黄花仙人球盆栽", "黄金大兜丸雕像"]);
 const furBy=x=>FUR.find(r=>r.n===x);
-const itemIc=x=>{const r=ALL.find(d=>d.nm===x),f=r?null:furBy(x);const src=r?`assets/dishes/${+r.id}.webp`:ITEMI.has(x)?`assets/items/${encodeURIComponent(x)}.webp`:f?`assets/furniture/${f.id}.webp`:"";return src?`<img class="iic" src="${src}" alt="" loading="lazy">`:""};
+const plBy=x=>PL.find(r=>r.n===x);
+let MATI=null;const matId=x=>{if(!MATI){MATI={};for(const f of FUR)for(const [n,,id] of f.rc)if(id)MATI[n]=id;for(const r of PL){for(const [n,id] of r.chop||[])MATI[n]=id;for(const [n,id] of r.fruit||[])MATI[n]=id}}return MATI[x]};
+const seedOf=x=>{const m=/^(.+)种子$/.exec(x);const r=m&&plBy(m[1]);return r||null};
+const itemSrc=x=>{const r=ALL.find(d=>d.nm===x);if(r)return`assets/dishes/${+r.id}.webp`;if(ITEMI.has(x))return`assets/items/${encodeURIComponent(x)}.webp`;const f=furBy(x);if(f)return`assets/furniture/${f.id}.webp`;const p=plBy(x);if(p)return`assets/species/${p.id}.webp`;const s=seedOf(x);if(s&&s.stg&&s.stg[0]&&s.stg[0][0]==="种子"&&s.stg[0][1])return`assets/${s.stg[0][1]}.webp`;const m=matId(x);return m?`assets/materials/${m}.webp`:""};
+const fruitOf=x=>PL.find(r=>(r.fruit||[]).some(([n])=>n===x));
+const itemLink=x=>{if(ALL.some(r=>r.nm===x))return`data-recipe="${esc(x)}" title="查看菜谱"`;const f=furBy(x);if(f)return`data-fur="${f.i}" title="查看家具"`;const p=plBy(x)||seedOf(x)||fruitOf(x);if(p)return`data-popen="${p.i}" title="查看植物"`;return""};
+const itemIc=x=>{const src=itemSrc(x);return src?`<img class="iic" src="${src}" alt="" loading="lazy">`:""};
 function nbMatch(n,skip){
   const q=$("nq").value.trim();
   if(skip!=="role"&&st.role.length&&!st.role.includes(n.role))return false;
@@ -874,12 +919,12 @@ function drawNb(){
   $("nact").innerHTML=tags.map(([k,v])=>`<button class="tag" data-nk="${k}" data-v="${esc(v)}">${esc(v)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+`<span class="cnt"><b>${rows.length}</b> / ${NB.length} 位</span>`;
   $("nsw").setAttribute("aria-checked",!!st.nico);$("nlist").className=st.nico?"":"grid ngrid";
   if(st.nico&&rows.length){$("nlist").innerHTML=`<div class="ficons nicons">${rows.map(([n,i])=>`<button class="ftile" data-nbo="${i}" title="${esc(n.name)}" aria-label="${esc(n.name)}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;return}
-  $("nlist").innerHTML=rows.length?rows.map(([n,i])=>`<article class="ncard" data-nb="${i}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy"><div class="nn"><div class="nrow"><b>${esc(n.name)}</b><span class="en">${esc(n.en)}</span></div><span class="ntags">${n.role==="季节友邻"?`<span class="seasonp">季节限定</span>`:""}${n.galaxy?`<span class="galp g-${esc(n.galaxy)}">${FLI[n.galaxy]||""}${esc(n.galaxy)}</span>`:""}</span>${n.love.length?`<div class="nlk">喜爱</div><div class="nlove">${n.love.slice(0,n.love.length>4?3:4).map(x=>`<span title="${esc(x)}"${furBy(x)?` class="flink" data-fur="${furBy(x).i}"`:""}>${itemIc(x)}<em>${esc(x)}</em></span>`).join("")}${n.love.length>4?`<span class="more" title="${esc(n.love.slice(3).join("、"))}">+${n.love.length-3}</span>`:""}</div>`:""}</div></article>`).join(""):`<div class="empty">没有符合条件的友邻。</div>`;
+  $("nlist").innerHTML=rows.length?rows.map(([n,i])=>`<article class="ncard" data-nb="${i}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy"><div class="nn"><div class="nrow"><b>${esc(n.name)}</b><span class="en">${esc(n.en)}</span></div><span class="ntags">${n.role==="季节友邻"?`<span class="seasonp">季节限定</span>`:""}${n.galaxy?`<span class="galp g-${esc(n.galaxy)}">${FLI[n.galaxy]||""}${esc(n.galaxy)}</span>`:""}</span>${n.love.length?`<div class="nlk">喜爱</div><div class="nlove">${n.love.slice(0,n.love.length>4?3:4).map(x=>`<span title="${esc(x)}"${itemLink(x)?` class="flink" ${itemLink(x).replace(/ title="[^"]*"/,"")}`:""}>${itemIc(x)}<em>${esc(x)}</em></span>`).join("")}${n.love.length>4?`<span class="more" title="${esc(n.love.slice(3).join("、"))}">+${n.love.length-3}</span>`:""}</div>`:""}</div></article>`).join(""):`<div class="empty">没有符合条件的友邻。</div>`;
   save();
 }
 function openNb(n){
   const d=$("dlg");d.classList.add("wide");
-  const chip=(x,link,lab)=>link&&ALL.some(r=>r.nm===x)?`<button data-recipe="${esc(x)}" title="查看菜谱">${itemIc(x)}${lab||esc(x)}</button>`:furBy(x)?`<button data-fur="${furBy(x).i}" title="查看家具">${itemIc(x)}${lab||esc(x)}</button>`:`<span>${itemIc(x)}${lab||esc(x)}</span>`;
+  const chip=(x,link,lab)=>link&&ALL.some(r=>r.nm===x)?`<button data-recipe="${esc(x)}" title="查看菜谱">${itemIc(x)}${lab||esc(x)}</button>`:itemLink(x)?`<button ${itemLink(x)}>${itemIc(x)}${lab||esc(x)}</button>`:`<span>${itemIc(x)}${lab||esc(x)}</span>`;
   const chips=(arr,link)=>arr.length?`<div class="chips">${arr.map(x=>chip(x,link)).join("")}</div>`:`<p>—</p>`;
   const box=(k,body)=>`<div class="box"><div class="k">${k==="生日"?GI.cake:TI[k.split(" ")[0]]||""}${k}</div>${body}</div>`;
   const info=[["身份",n.role],["职业",n.job],["星系",n.galaxy],["生日",n.birthday],["星海专长",n.skill],["不擅长",n.weak]].filter(x=>x[1]);
@@ -903,9 +948,9 @@ $("nq").addEventListener("input",drawNb);
 /* ===== 星海图鉴 ===== */
 const SS=__SS__;
 st.ssr=st.ssr||SS.regions[0].id;
-const SSI=new Set(SS.icons);const ssIc=id=>SSI.has(id)?`<img src="assets/species/${id}.webp" alt="" loading="lazy">`:"";
+const SSI=new Set(SS.icons);const ssIc=id=>`<img src="assets/${SSI.has(id)?"species":"materials"}/${id}.webp" alt="" loading="lazy" onerror="this.remove()">`;
 const ssCat=ids=>{const g={};for(const id of ids){const p=String(id).slice(0,2);const c=p==="41"?"鱼":p==="44"?"昆虫":p==="43"||p==="42"?"海岸生物":p==="30"?"矿石":p==="12"?"作物":"植物";(g[c]=g[c]||[]).push(id)}return g};
-const ssChips=ids=>`<div class="sschips">${ids.map(id=>`<span>${ssIc(id)}${esc(SS.items[id]||id)}</span>`).join("")}</div>`;
+const ssChips=ids=>`<div class="sschips">${ids.map(id=>{const p=PL.find(r=>r.id===id);return`<span${p?` class="flink" data-popen="${p.i}" title="查看植物"`:""}>${ssIc(id)}${esc(SS.items[id]||id)}</span>`}).join("")}</div>`;
 let ssSel=null;
 /* number islets: open-from-start first, then those that open after 8 visits; each group in reading order (rows of ~10% height, left to right) */
 const ssNo=R=>{const s=[...R.islets].sort((a,b)=>(a.later?1:0)-(b.later?1:0)||Math.floor(a.pos[1]/10)-Math.floor(b.pos[1]/10)||a.pos[0]-b.pos[0]);return new Map(s.map((i,k)=>[i.id,k+1]))};
@@ -1020,7 +1065,7 @@ function drawFur(){
   fOpts($("fFcol"),"col",Object.keys(FCOL),(r,v)=>r.col.includes(v),null,fDot);
   fOpts($("fFmat"),"mat",FMAT,(r,v)=>r.mat.includes(v));
   fOpts($("fFrc"),"rc",["可制作","不可制作"],(r,v)=>(r.rc.length?"可制作":"不可制作")===v);
-  for(const b of document.querySelectorAll(".fb[data-ff]")){const n=fs[{fs:"s",fo:"og",fset:"set",fcol:"col",fmat:"mat",frc:"rc"}[b.dataset.dd]].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
+  for(const b of document.querySelectorAll(".fb[data-ff]:not([data-pp])")){const n=fs[{fs:"s",fo:"og",fset:"set",fcol:"col",fmat:"mat",frc:"rc"}[b.dataset.dd]].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
   let rows=FUR.filter(r=>fMatch(r));
   const [sk,sd]=fs.sort.split(":"),sg=sd==="a"?-1:1;
   rows.sort(sk==="nm"?(a,b)=>sg*a.n.localeCompare(b.n,"zh")||a.i-b.i:sk==="set"?(a,b)=>(!a.set-!b.set)||sg*((a.set||0)-(b.set||0))||a.i-b.i:(a,b)=>sg*(a.i-b.i));
@@ -1064,13 +1109,106 @@ function furClick(t){
 }
 $("fq").value=fs.text;
 $("fq").addEventListener("input",e=>{fs.text=e.target.value;fUpdate()});
+/* ===== 植物图鉴 ===== */
+const PL=__PL__.map((r,i)=>Object.assign(r,{i}));
+INGIC={};
+for(const r of PL)if(r.c==="作物"){const k=r.seed.replace(/种子$/,"")==="水稻"?"稻米":r.seed.replace(/种子$/,"");const m=INGIC[k]||(INGIC[k]={});if(!m[r.q])m[r.q]=`assets/species/${r.id}.webp`}
+for(const r of PL)for(const [n,id] of r.fruit||[])INGIC[n]={"":`assets/materials/${id}.webp`};
+for(const n of ["肉","蛋","奶"])INGIC[n]={"":`assets/items/${n}.webp`};
+drawList();drawSide();
+const PCAT=["作物","花卉","环境植物","采摘材料"];
+const PQ={"":"普通",b:"蓝色",z:"紫色",j:"金色"},PQC={"":"#a08a6c",b:"#2f7fb0",z:"#7d4cc9",j:"#b07a0a"};
+const PRG=["禾夏","塔法","星屿特产","全地区"];
+const PKIND=(()=>{const c={};for(const r of PL)if(r.kind)c[r.kind]=(c[r.kind]||0)+1;return Object.keys(c)})();
+const PDEF=()=>({grp:false,ico:false,sort:"df:d",c:[],q:[],rg:[],kind:[],text:""});
+let ps=PDEF();
+try{const s=JSON.parse(localStorage.getItem("xbgdP")||"null");if(s)ps=Object.assign(PDEF(),s)}catch(e){}
+if(!/^(df|nm|q):[ad]$/.test(ps.sort))ps.sort="df:d";
+ps.c=ps.c.map(x=>x==="采集"?"采摘材料":x);if(ps.c.length>1)ps.c=ps.c.slice(0,1);
+const pIco=r=>`<span class="ico fico"><img src="assets/species/${r.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
+function pMatch(r,skip){
+  for(const k of ["c","q","rg","kind"])if(skip!==k&&ps[k].length&&!ps[k].includes(r[k]||""))return false;
+  const q=ps.text.trim().toLowerCase();
+  if(q&&![r.n,r.en,r.kind||"",r.seed||"",r.r].join(" ").toLowerCase().includes(q))return false;
+  return true;
+}
+function pOpts(el,key,list,label,dot){
+  el.innerHTML=list.map(v=>{const c=PL.filter(r=>pMatch(r,key)&&(r[key]||"")===v).length;const on=ps[key].includes(v);
+    return `<button class="o" data-pk="${key}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?"disabled":""}>${dot?`<span class="dot" style="--dc:${dot[v]}"></span>`:""}${esc(label?label[v]:v)}<i>${c}</i></button>`}).join("");
+}
+const PLOC={};for(const g of SS.regions)for(const i of g.islets)for(const id of i.plants||[])(PLOC[id]=PLOC[id]||[]).push([g.name,i.name]);
+const pWhere=r=>{const l=PLOC[r.id];if(!l)return r.r;const by={};for(const [g,n] of l)(by[g]=by[g]||[]).push(n);return Object.entries(by).map(([g,ns])=>`${g}：${ns.join("、")}`).join("；")};
+const pStg=(r,extra="")=>r.stg&&r.stg.length?`<div class="box"><div class="k">生长阶段${r.c==="环境植物"&&r.days?` · 成熟周期 ${r.days} 天`:""}</div><div class="pstg">${r.stg.map(([lab,src])=>`<span>${src?`<img src="assets/${src}.webp" alt="" loading="lazy">`:`<b class="pnoimg"></b>`}${lab}</span>`).join('<i><svg viewBox="0 0 10.2 14" aria-hidden="true"><path d="M3.86 2.83L7.24 5.20A2.2 2.2 0 0 1 7.24 8.80L3.86 11.17A2.2 2.2 0 0 1 0.40 9.37L0.40 4.63A2.2 2.2 0 0 1 3.86 2.83Z" fill="currentColor"/></svg></i>')}</div>${extra}</div>`:extra?`<div class="box"><div class="k">种植</div>${extra}</div>`:"";
+const pSub=r=>r.c==="作物"&&r.days?`${r.days} 天熟 · 可收 ${r.harvest} 次`:r.c==="环境植物"?pWhere(r):r.src;
+function drawPl(){
+  pOpts($("pFc"),"c",PCAT);
+  pOpts($("pFq"),"q",["","b","z","j"],PQ,PQC);
+  pOpts($("pFr"),"rg",PRG);
+  pOpts($("pFk"),"kind",PKIND);
+  for(const b of document.querySelectorAll(".fb[data-pp]")){const n=ps[b.dataset.pp].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
+  const QR={"":0,b:1,z:2,j:3},[sk,sd]=ps.sort.split(":"),sg=sd==="a"?-1:1;
+  const rows=PL.filter(r=>pMatch(r)).sort(sk==="nm"?(a,b)=>sg*a.n.localeCompare(b.n,"zh")||a.i-b.i:sk==="q"?(a,b)=>sg*(QR[b.q]-QR[a.q])||a.i-b.i:(a,b)=>sg*(a.i-b.i));
+  for(const b of document.querySelectorAll("[data-psk]"))b.setAttribute("aria-pressed",b.dataset.psk===sk);
+  for(const b of document.querySelectorAll("[data-psd]"))b.setAttribute("aria-pressed",b.dataset.psd===sd);
+  $("pslabel").textContent=({nm:"名称",q:"品质"}[sk]||"默认顺序")+" / "+(sd==="a"?"反序":"正序");
+  const tags=[];
+  for(const k of ["c","q","rg","kind"])for(const v of ps[k])tags.push([k,v,k==="q"?PQ[v]+"品质":v]);
+  if(ps.text.trim())tags.push(["text","","“"+ps.text.trim()+"”"]);
+  $("pact").innerHTML=tags.map(([k,v,l])=>`<button class="tag" data-prk="${k}" data-prv="${esc(v)}" aria-label="去掉 ${esc(l)}">${esc(l)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+(tags.length?`<button class="clear" id="pclr">全部清空</button>`:"")+`<span class="cnt"><b>${rows.length}</b> / ${PL.length} 种</span>`;
+  $("psw").setAttribute("aria-checked",!!ps.ico);
+  $("pgsw").setAttribute("aria-checked",!!ps.grp);
+  const pTile=r=>`<button class="ftile ${r.q}" data-popen="${r.i}" title="${esc(r.n)}" aria-label="${esc(r.n)}"><img src="assets/species/${r.id}.webp" alt="" loading="lazy" decoding="async"></button>`;
+  const pCard=r=>`<article class="card fcard" data-pcard="${r.i}"><div class="hd">${pIco(r)}<div class="hn"><button class="nm pq${r.q}" data-popen="${r.i}">${esc(r.n)}</button><span class="sub fsub" title="${esc(pSub(r))}">${esc(pSub(r))}</span></div></div></article>`;
+  const pList=rs=>ps.ico?`<div class="ficons">${rs.map(pTile).join("")}</div>`:`<div class="grid">${rs.map(pCard).join("")}</div>`;
+  if(!rows.length){$("plist").innerHTML=`<div class="empty">没有符合条件的植物。<br>试试去掉几个条件。</div>`;return}
+  if(ps.grp){const G=new Map();for(const r of rows){const k=r.c==="作物"?r.seed.replace(/种子$/,""):r.c==="花卉"?(r.kind||"其他花卉"):r.c;(G.get(k)||G.set(k,[]).get(k)).push(r)}
+    $("plist").innerHTML=[...G].map(([k,rs])=>`<section class="pgrp"><h3><span>${esc(k)}</span><i>${rs.length}</i></h3>${pList(rs)}</section>`).join("");return}
+  $("plist").innerHTML=pList(rows);
+}
+function openPlant(r){
+  const d=$("dlg");d.classList.remove("wide");
+  const box=(k,v)=>`<div class="box"><div class="k">${k}</div><div class="iv">${v}</div></div>`;
+  const mem=(list,title)=>list.length>1?`<div class="box"><div class="k">${title}</div><div class="fmem">${list.map(m=>`<button data-popen="${m.i}" title="${esc(m.n)}"${m===r?' aria-current="true"':""}><img src="assets/species/${m.id}.webp" alt="" loading="lazy"><span class="pq${m.q}">${esc(m.n)}</span></button>`).join("")}</div></div>`:"";
+  const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const info=[box("类型",esc(r.c)),box("品质",`<span class="dot" style="--dc:${PQC[r.q]}"></span>${PQ[r.q]}`),r.r?box("地区",esc(r.r)):"",r.kind?box("花种",esc(r.kind)):"",r.color?box("花色",esc(r.color)):"",r.c==="作物"&&r.days?box("成熟",`${r.days} 天`):"",r.c==="作物"&&r.harvest?box("每株可收",`${r.harvest} 次`):"",r.c==="作物"&&r.lv?box("问苗等级",`Lv.${r.lv}`):""].join("");
+  let more="";
+  if(r.c==="花卉"){
+    more+=pStg(r,`${r.seedSrc&&r.seedSrc.length?`<p class="psrc">种子来源：${esc(r.seedSrc.join("、"))}</p>`:""}${r.breed?`<p class="psrc">${r.breed[2]==="自交"?`用 ${esc(r.breed[0])} 自交培育`:`用 ${esc(r.breed[0])} 和 ${esc(r.breed[1])} 杂交培育`}</p>`:""}`);
+    more+=mem(PL.filter(x=>x.kind&&x.kind===r.kind),`${esc(r.kind)} · 同花种`);
+  }else if(r.c==="作物"){
+    more+=pStg(r,ul([`种子：${r.seed}${r.seedSrc.length?"（"+r.seedSrc.join("、")+"）":""}`,...r.unlock.map(x=>"解锁："+x),...(r.rule?[r.rule]:[])]));
+    if(r.fert.length)more+=`<div class="box"><div class="k">可用肥料</div>${ul(r.fert)}</div>`;
+    more+=mem(PL.filter(x=>x.seedId===r.seedId),"同作物的其他形态");
+  }else more+=`${r.c==="环境植物"?`<div class="box"><div class="k">采摘地点</div><p>${esc(pWhere(r))}</p></div>`:""}${pStg(r)}${r.fruit?`<div class="box"><div class="k">树生果实</div><div class="il">${r.fruit.map(([n,id])=>`<span class="ing info"><img class="iic" src="assets/materials/${id}.webp" alt="" loading="lazy">${esc(n)}</span>`).join("")}</div></div>`:""}${r.chop?`<div class="box"><div class="k">伐木可获得</div><div class="il">${r.chop.map(([n,id])=>`<span class="ing info"><img class="iic" src="assets/materials/${id}.webp" alt="" loading="lazy">${esc(n)}</span>`).join("")}</div></div>`:""}${r.cards?`<div class="box"><div class="k">砍树或摇树可能掉落的创想卡</div><div class="il">${r.cards.map(id=>{const f=FUR.find(x=>x.id===id);return f?`<button class="ing" data-fur="${f.i}" title="查看家具"><img class="iic" src="assets/furniture/${f.id}.webp" alt="" loading="lazy">${esc(f.n)}</button>`:""}).join("")}</div></div>`:""}<div class="box"><div class="k">获取</div><p>${esc(r.src)}</p></div>`;
+  d.innerHTML=`<div class="dg fdg">
+    <div class="hd">${pIco(r)}<div><h2 class="pq${r.q}">${esc(r.n)}</h2>${r.en?`<div class="fen">${esc(r.en)}</div>`:""}</div></div>
+    ${r.d?`<p>${esc(r.d)}</p>`:""}
+    <div class="igrid c3">${info}</div>
+    ${more}
+    <button class="xbtn" id="xdlg" aria-label="关闭" autofocus><svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
+  if(!d.open)d.showModal();else d.scrollTop=0;
+}
+function pUpdate(){drawPl();try{localStorage.setItem("xbgdP",JSON.stringify(ps))}catch(e){}}
+function plantClick(t){
+  if(t.closest("dialog"))$("dlg").close();
+  if(t.dataset.pk){const k=t.dataset.pk,v=t.dataset.v;if(k==="c")ps.c=ps.c.includes(v)?[]:[v];else{const a=ps[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}pUpdate();return}
+  if(t.dataset.prk){const k=t.dataset.prk;if(k==="text"){ps.text="";$("pq").value=""}else{const a=ps[k];a.splice(a.indexOf(t.dataset.prv),1)}pUpdate();return}
+  if(t.id==="pclr"){const s=ps.sort,ic=ps.ico,g=ps.grp;ps=PDEF();ps.sort=s;ps.ico=ic;ps.grp=g;$("pq").value="";pUpdate();return}
+  if(t.id==="psw"){ps.ico=!ps.ico;pUpdate();return}
+  if(t.id==="pgsw"){ps.grp=!ps.grp;pUpdate();return}
+  if(t.id==="psbtn"){const o=$("psmenu").hidden;$("psmenu").hidden=!o;t.setAttribute("aria-expanded",o);return}
+  if(t.dataset.psk||t.dataset.psd){const [k,d]=ps.sort.split(":");ps.sort=(t.dataset.psk||k)+":"+(t.dataset.psd||d);pUpdate()}
+}
+$("pq").value=ps.text;
+$("pq").addEventListener("input",e=>{ps.text=e.target.value;pUpdate()});
 function route(){
-  const v=({"#neighbors":"neighbors","#starsea":"starsea","#furniture":"furniture"})[location.hash]||"recipes";
-  for(const k of ["recipes","neighbors","starsea","furniture"])$("v-"+k).hidden=v!==k;
+  const v=({"#neighbors":"neighbors","#starsea":"starsea","#furniture":"furniture","#plants":"plants"})[location.hash]||"recipes";
+  for(const k of ["recipes","neighbors","starsea","furniture","plants"])$("v-"+k).hidden=v!==k;
   for(const a of document.querySelectorAll(".mi[data-view]"))a.toggleAttribute("aria-current",a.dataset.view===v);
   if(v==="neighbors")drawNb();
   if(v==="starsea")drawSS();
   if(v==="furniture")drawFur();
+  if(v==="plants")drawPl();
 }
 addEventListener("hashchange",route);
 route();
