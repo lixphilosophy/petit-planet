@@ -393,6 +393,8 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .fsw[aria-checked=true] .fswt i{transform:translateX(16px);background:var(--brown)}
 .ficons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:8px}
 .ftile{position:relative;aspect-ratio:1;border:0;border-radius:22px;background:var(--sheet);padding:0;cursor:pointer;overflow:hidden}
+.ftile.z{box-shadow:inset 0 0 0 2.5px #b996e6}.ftile.j{box-shadow:inset 0 0 0 2.5px #e8b94a}
+.nicons{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .ftile:hover{box-shadow:0 0 0 2.5px var(--honey2)}
 .ftile img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
 .fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
@@ -537,6 +539,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
         <button class="sk" data-sk="pr">售价</button>
         <div class="sdir"><button data-sd="d"><i></i>正序</button><button data-sd="a"><i></i>反序</button></div>
       </div></div>
+    <button class="fsw" id="rsw" role="switch" aria-checked="false">仅显示图标<span class="fswt"><i></i></span></button>
     <div class="help"><button class="hbtn" id="hbtn" aria-label="说明" aria-expanded="false" aria-controls="hpop">?</button>
       <div class="hpop" id="hpop" hidden><h4>使用说明</h4>
       <ol>
@@ -585,6 +588,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
 <section class="sheet" id="v-neighbors" hidden>
   <div class="stick"><div class="top">
     <div class="act" id="nact"></div>
+    <button class="fsw" id="nsw" role="switch" aria-checked="false">仅显示图标<span class="fswt"><i></i></span></button>
     <div class="tool"><input class="q" id="nq" type="search" placeholder="搜友邻名字、职业或礼物" autocomplete="off"></div>
   </div>
   <div class="filters">
@@ -753,7 +757,8 @@ function drawList(){
   if(st.tier)tags.push(["tier","","特效"+st.tier]);
   if(st.text.trim())tags.push(["text","","“"+st.text.trim()+"”"]);
   $("act").innerHTML=tags.map(([k,v,l])=>`<button class="tag" data-rk="${k}" data-rv="${esc(v)}" aria-label="去掉 ${esc(l)}">${esc(l)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+(tags.length?`<button class="clear" id="clr">全部清空</button>`:"")+`<span class="cnt"><b>${rows.length}</b> / ${ALL.length} 道</span>`;
-  $("list").innerHTML=rows.length?`<div class="grid">${rows.map(card).join("")}</div>`:`<div class="empty">没有符合条件的料理。<br>试试去掉几个条件。</div>`;
+  $("rsw").setAttribute("aria-checked",!!st.ico);
+  $("list").innerHTML=rows.length?st.ico?`<div class="ficons">${rows.map(r=>`<button class="ftile ${r.q}" data-open="${r.i}" title="${esc(r.nm)}" aria-label="${esc(r.nm)}"><img src="assets/dishes/${+r.id}.webp" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`:`<div class="grid">${rows.map(card).join("")}</div>`:`<div class="empty">没有符合条件的料理。<br>试试去掉几个条件。</div>`;
 }
 function openDlg(r){
   const d=$("dlg");d.classList.remove("wide");
@@ -783,6 +788,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.open){openDlg(ALL[+t.dataset.open]);return}
   if(t.dataset.fopen){openFur(FUR[+t.dataset.fopen]);return}
   if(t.dataset.fur){openFur(FUR[+t.dataset.fur]);return}
+  if(t.dataset.nbo){openNb(NB[+t.dataset.nbo]);return}
+  if(t.id==="rsw"){st.ico=!st.ico;drawList();save();return}
+  if(t.id==="nsw"){st.nico=!st.nico;drawNb();save();return}
   if(t.dataset.fk||t.dataset.frk||t.dataset.fsk||t.dataset.fsd||t.id==="fclr"||t.id==="fsbtn"||t.id==="fsw"){furClick(t);return}
   if(t.dataset.recipe){const r=ALL.find(x=>x.nm===t.dataset.recipe);if(r){$("dlg").close();openDlg(r)}return}
   if(t.dataset.nk){tog(t.dataset.nk,t.dataset.v);drawNb();return}
@@ -793,7 +801,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.t!==undefined){st.tier=t.dataset.t;update();return}
   if(t.dataset.dd){const o=t.getAttribute("aria-expanded")!=="true";closeD();if(o){t.setAttribute("aria-expanded","true");const pp=$("d-"+t.dataset.dd);pp.hidden=false;pp.style.left="0px";const r=pp.getBoundingClientRect(),over=r.right-(innerWidth-16);if(over>0)pp.style.left=Math.max(-over,16-r.left+0)+"px"}return}
   if(t.dataset.rk){const k=t.dataset.rk;if(k==="tier")st.tier="";else if(k==="text"){st.text="";$("q").value=""}else tog(k,t.dataset.rv);update();return}
-  if(t.id==="clr"){const s=st.sort;st=DEF();st.sort=s;$("q").value="";$("isq").value="";update();return}
+  if(t.id==="clr"){const s=st.sort,keep={ico:st.ico,nico:st.nico,ssr:st.ssr,ssq:st.ssq,gal:st.gal};st=Object.assign(DEF(),keep);st.sort=s;$("q").value="";$("isq").value="";update();return}
   if(t.id==="sbtn"){const o=$("smenu").hidden;$("smenu").hidden=!o;t.setAttribute("aria-expanded",o);return}
   if(t.dataset.sk||t.dataset.sd){const [k,d]=st.sort.split(":");st.sort=(t.dataset.sk||k)+":"+(t.dataset.sd||d);drawList();save();return}
   if(t.id==="hbtn"){const o=$("hpop").hidden;$("hpop").hidden=!o;t.setAttribute("aria-expanded",o);return}
@@ -863,6 +871,8 @@ function drawNb(){
   const rows=NB.map((n,i)=>[n,i]).filter(([n])=>nbMatch(n)).sort((a,b)=>((a[0].role==="剧情常驻"?-1:GO[a[0].galaxy]??9)-(b[0].role==="剧情常驻"?-1:GO[b[0].galaxy]??9))||a[1]-b[1]);
   st.role=[];const tags=st.gal.map(v=>["gal",v]);
   $("nact").innerHTML=tags.map(([k,v])=>`<button class="tag" data-nk="${k}" data-v="${esc(v)}">${esc(v)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+`<span class="cnt"><b>${rows.length}</b> / ${NB.length} 位</span>`;
+  $("nsw").setAttribute("aria-checked",!!st.nico);$("nlist").className=st.nico?"":"grid ngrid";
+  if(st.nico&&rows.length){$("nlist").innerHTML=`<div class="ficons nicons">${rows.map(([n,i])=>`<button class="ftile" data-nbo="${i}" title="${esc(n.name)}" aria-label="${esc(n.name)}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;return}
   $("nlist").innerHTML=rows.length?rows.map(([n,i])=>`<article class="ncard" data-nb="${i}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy"><div class="nn"><div class="nrow"><b>${esc(n.name)}</b><span class="en">${esc(n.en)}</span></div><span class="ntags">${n.role==="季节友邻"?`<span class="seasonp">季节限定</span>`:""}${n.galaxy?`<span class="galp g-${esc(n.galaxy)}">${FLI[n.galaxy]||""}${esc(n.galaxy)}</span>`:""}</span>${n.love.length?`<div class="nlk">喜爱</div><div class="nlove">${n.love.slice(0,n.love.length>4?3:4).map(x=>`<span title="${esc(x)}"${furBy(x)?` class="flink" data-fur="${furBy(x).i}"`:""}>${itemIc(x)}<em>${esc(x)}</em></span>`).join("")}${n.love.length>4?`<span class="more" title="${esc(n.love.slice(3).join("、"))}">+${n.love.length-3}</span>`:""}</div>`:""}</div></article>`).join(""):`<div class="empty">没有符合条件的友邻。</div>`;
   save();
 }
