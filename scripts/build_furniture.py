@@ -1,7 +1,8 @@
 """  python3 scripts/build_furniture.py furniture.json furniture-sets.json data/furniture.json
 
 furniture.json / furniture-sets.json: 星野图志 toy-catalog（gzip 解压后）。
-图标在 assets/furniture/<game_id>.webp（来自星野图志的家具图标）。
+图标在 assets/furniture/<game_id>.webp（来自星野图志的家具图标）；
+制作材料图标在 assets/materials/<material_id>.webp（来自 B 站星布谷地 wiki，缩到 96px）。
 """
 import json
 import sys
@@ -60,7 +61,7 @@ for f in F:
         'c': main, 's': tags[1] if len(tags) > 1 else f['subcategory'] or '', 'sub': f['subcategory'] or '',
         'col': f['colors'], 'mat': f['materials'], 'size': f['size'] or '',
         'set': set_of.get(f['id']), 'ob': ob, 'og': groups,
-        'rc': [[r['material_cn'], r['quantity']] for r in rec],
+        'rc': [[r['material_cn'], r['quantity'], r['material_id']] for r in rec],
     })
 
 json.dump({'items': rows, 'sets': sets}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))

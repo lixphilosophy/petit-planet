@@ -24,6 +24,7 @@ assets/dishes/           菜肴图标
 assets/neighbors/        友邻头像与立绘
 assets/items/            礼物、挚友服图标
 assets/furniture/        家具图标
+assets/materials/        家具制作材料图标
 assets/fonts/            HarmonyOS Sans SC Bold 及其许可协议
 assets/species/          星海生物、植物图标
 assets/starsea/          星海地图底图、背景、星星、星屿/星门/空间站图标

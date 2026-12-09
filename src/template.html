@@ -385,7 +385,7 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .fico{width:60px;height:60px}
 .fcard{padding:16px 24px}
 .fcard .hd{gap:16px}
-.fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .dg .fico{width:84px;height:84px}
 .fen{font-size:14px;color:var(--mute);margin-top:4px}
 .ing .fq{font-weight:900;color:var(--mute);font-size:12px}
@@ -970,7 +970,7 @@ const FI={
 const fIco=r=>`<span class="ico fico"><img src="assets/furniture/${r.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
 const fDot=c=>`<span class="dot fdot" style="--dc:${FCOL[c]||"#999"}"></span>`;
 const fSub=r=>[r.c,r.s,r.sub!==r.s?r.sub:""].filter((v,k,a)=>v&&a.indexOf(v)===k).join(" · ");
-const fRc=r=>r.rc.map(([n,q])=>`<span class="ing info">${esc(n)}<b class="fq">×${q}</b></span>`).join("");
+const fRc=r=>r.rc.map(([n,q,id])=>`<span class="ing info"><img class="iic" src="assets/materials/${id}.webp" alt="" loading="lazy">${esc(n)}<b class="fq">×${q}</b></span>`).join("");
 function fMatch(r,skip){
   if(skip!=="c"&&fs.c.length&&!fs.c.includes(r.c))return false;
   if(skip!=="s"&&fs.s.length&&!fs.s.includes(r.s))return false;
