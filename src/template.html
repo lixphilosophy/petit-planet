@@ -249,7 +249,7 @@ dialog{border:0;border-radius:32px;background:var(--sheet);box-shadow:none}
 .brand{gap:8px}
 .brand b{font-size:25px}
 .mi[aria-current]{background:var(--honey);color:var(--ink)}
-.mi[aria-current]::after{background:var(--brown)}
+.mi[aria-current]::after{background:#fff}
 .mi[aria-current] svg path,.mi[aria-current] svg rect{filter:none}
 dialog{background:var(--sheet)}
 .dg .box{background:#f1e9d4}
@@ -385,6 +385,16 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .fico{width:60px;height:60px}
 .fcard{padding:16px 24px}
 .fcard .hd{gap:16px}
+.top .fsw{order:3}
+.fsw{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--brown);color:#fff8e6;padding:0 8px 0 12px;min-height:34px;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
+.fswt{position:relative;width:38px;height:22px;border-radius:99px;background:#fff8e6;transition:background .22s;flex:none}
+.fswt i{position:absolute;top:4px;left:4px;width:14px;height:14px;border-radius:50%;background:#b29a74;transition:transform .22s ease,background .22s}
+.fsw[aria-checked=true] .fswt{background:var(--honey)}
+.fsw[aria-checked=true] .fswt i{transform:translateX(16px);background:var(--brown)}
+.ficons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:8px}
+.ftile{position:relative;aspect-ratio:1;border:0;border-radius:22px;background:var(--sheet);padding:0;cursor:pointer;overflow:hidden}
+.ftile:hover{box-shadow:0 0 0 2.5px var(--honey2)}
+.ftile img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
 .fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .dg .fico{width:84px;height:84px}
 .fen{font-size:14px;color:var(--mute);margin-top:4px}
@@ -592,6 +602,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
         <button class="sk" data-fsk="set">套组</button>
         <div class="sdir"><button data-fsd="d"><i></i>正序</button><button data-fsd="a"><i></i>反序</button></div>
       </div></div>
+    <button class="fsw" id="fsw" role="switch" aria-checked="false">仅显示图标<span class="fswt"><i></i></span></button>
     <div class="tool"><input class="q" id="fq" type="search" placeholder="搜家具名、套组或制作材料" autocomplete="off"></div>
   </div>
   <div class="filters">
@@ -772,7 +783,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.open){openDlg(ALL[+t.dataset.open]);return}
   if(t.dataset.fopen){openFur(FUR[+t.dataset.fopen]);return}
   if(t.dataset.fur){openFur(FUR[+t.dataset.fur]);return}
-  if(t.dataset.fk||t.dataset.frk||t.dataset.fsk||t.dataset.fsd||t.id==="fclr"||t.id==="fsbtn"){furClick(t);return}
+  if(t.dataset.fk||t.dataset.frk||t.dataset.fsk||t.dataset.fsd||t.id==="fclr"||t.id==="fsbtn"||t.id==="fsw"){furClick(t);return}
   if(t.dataset.recipe){const r=ALL.find(x=>x.nm===t.dataset.recipe);if(r){$("dlg").close();openDlg(r)}return}
   if(t.dataset.nk){tog(t.dataset.nk,t.dataset.v);drawNb();return}
   if(t.closest("dialog"))$("dlg").close();
@@ -953,7 +964,7 @@ const fByCount=list=>{const c={};for(const v of list)c[v]=(c[v]||0)+1;return Obj
 const FOB=fByCount(FUR.flatMap(r=>r.og)).sort((a,b)=>(a==="暂无记录")-(b==="暂无记录"));
 const FMAT=fByCount(FUR.flatMap(r=>r.mat));
 const FSUB=FMAIN.map(c=>[c,fByCount(FUR.filter(r=>r.c===c).map(r=>r.s))]);
-const FDEF=()=>({sort:"df:d",c:[],s:[],og:[],set:[],col:[],mat:[],rc:[],text:""});
+const FDEF=()=>({ico:false,sort:"df:d",c:[],s:[],og:[],set:[],col:[],mat:[],rc:[],text:""});
 let fs=FDEF();
 try{const s=JSON.parse(localStorage.getItem("xbgdF")||"null");if(s)fs=Object.assign(FDEF(),s)}catch(e){}
 if(!/^(df|nm|set):[ad]$/.test(fs.sort))fs.sort="df:d";
@@ -1009,7 +1020,8 @@ function drawFur(){
   for(const k of ["c","s","og","set","col","mat","rc"])for(const v of fs[k])tags.push([k,v,k==="set"?FSET[v].n+"套组":v]);
   if(fs.text.trim())tags.push(["text","","“"+fs.text.trim()+"”"]);
   $("fact").innerHTML=tags.map(([k,v,l])=>`<button class="tag" data-frk="${k}" data-frv="${esc(v)}" aria-label="去掉 ${esc(l)}">${esc(l)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+(tags.length?`<button class="clear" id="fclr">全部清空</button>`:"")+`<span class="cnt"><b>${rows.length}</b> / ${FUR.length} 件</span>`;
-  $("flist").innerHTML=rows.length?`<div class="grid">${rows.map(fCard).join("")}</div>`:`<div class="empty">没有符合条件的家具。<br>试试去掉几个条件。</div>`;
+  $("fsw").setAttribute("aria-checked",!!fs.ico);
+  $("flist").innerHTML=rows.length?fs.ico?`<div class="ficons">${rows.map(r=>`<button class="ftile" data-fopen="${r.i}" title="${esc(r.n)}" aria-label="${esc(r.n)}"><img src="assets/furniture/${r.id}.webp" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`:`<div class="grid">${rows.map(fCard).join("")}</div>`:`<div class="empty">没有符合条件的家具。<br>试试去掉几个条件。</div>`;
 }
 function fCard(r){
   return `<article class="card fcard" data-fcard="${r.i}">
@@ -1034,7 +1046,8 @@ function furClick(t){
   if(t.closest("dialog"))$("dlg").close();
   if(t.dataset.fk){const a=fs[t.dataset.fk],i=a.indexOf(t.dataset.v);i<0?a.push(t.dataset.v):a.splice(i,1);fUpdate();return}
   if(t.dataset.frk){const k=t.dataset.frk;if(k==="text"){fs.text="";$("fq").value=""}else{const a=fs[k];a.splice(a.indexOf(t.dataset.frv),1)}fUpdate();return}
-  if(t.id==="fclr"){const s=fs.sort;fs=FDEF();fs.sort=s;$("fq").value="";fUpdate();return}
+  if(t.id==="fclr"){const s=fs.sort,ic=fs.ico;fs=FDEF();fs.sort=s;fs.ico=ic;$("fq").value="";fUpdate();return}
+  if(t.id==="fsw"){fs.ico=!fs.ico;fUpdate();return}
   if(t.id==="fsbtn"){const o=$("fsmenu").hidden;$("fsmenu").hidden=!o;t.setAttribute("aria-expanded",o);return}
   if(t.dataset.fsk||t.dataset.fsd){const [k,d]=fs.sort.split(":");fs.sort=(t.dataset.fsk||k)+":"+(t.dataset.fsd||d);fUpdate()}
 }
