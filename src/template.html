@@ -350,6 +350,7 @@ dialog.wide{width:min(900px,95vw)}
 .ncard .iic,.iic{width:20px;height:20px;object-fit:contain;flex:none;margin-left:-4px}
 .chips span,.chips button{display:inline-flex;align-items:center;gap:4px}
 .nlove span{max-width:calc(50% - 3px);min-width:0}
+.nlove .flink{cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--honey2)}
 .nlove .more{color:var(--mute);font-weight:700}
 .nlove em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ncard > img{margin-top:6px}
@@ -379,6 +380,25 @@ dialog.wide .ndg .art{align-self:center;position:static}
 .brand small{font-size:11px}
 @media(min-width:701px){.stick{position:sticky;top:0;z-index:15;background:var(--paper);margin:0 -8px;padding:12px 8px 16px}.stick .filters{margin-bottom:0}}
 @media(max-width:700px){.top .act{justify-content:flex-start;flex:1 1 auto}}
+
+/* ===== 家具图鉴 ===== */
+.fico{width:60px;height:60px}
+.fcard{padding:16px 24px}
+.fcard .hd{gap:16px}
+.fsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dg .fico{width:84px;height:84px}
+.fen{font-size:14px;color:var(--mute);margin-top:4px}
+.ing .fq{font-weight:900;color:var(--mute);font-size:12px}
+.fdot{width:12px;height:12px;background:var(--dc);box-shadow:inset 0 0 0 1px rgba(90,59,32,.22)}
+.fcols{display:inline-flex;gap:3px;align-items:center}
+.fdg .iv{flex-wrap:wrap;gap:6px}
+.fc1{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fmem{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.fmem button{border:0;background:var(--sheet);border-radius:14px;padding:6px 4px;display:grid;justify-items:center;gap:2px;cursor:pointer;font-size:11px;line-height:1.25}
+.fmem button[aria-current]{box-shadow:inset 0 0 0 2.5px var(--honey2);background:#fff6d6}
+.fmem img{width:44px;height:44px;object-fit:contain}
+.fmem span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+#d-fset{min-width:min(520px,calc(100vw - 40px))}
 
 /* ===== 星海图鉴 ===== */
 .ssh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 16px}
@@ -487,7 +507,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
     <a class="mi" href="#neighbors" data-view="neighbors"><span class="ni"><svg viewBox="0.50 -0.30 31 31" aria-hidden="true"><path d="M7 9.5 9.5 4.5l4.2 4M25 9.5 22.5 4.5l-4.2 4" fill="#4f4038" stroke="#4f4038" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="17" rx="11" ry="9.5" fill="#4f4038"/><circle cx="11.6" cy="16.5" r="1.7" fill="#e8dfc8"/><circle cx="20.4" cy="16.5" r="1.7" fill="#e8dfc8"/><path d="M14.4 20.4c.9.9 2.3.9 3.2 0" fill="none" stroke="#e8dfc8" stroke-width="1.5" stroke-linecap="round"/></svg></span>友邻图鉴</a>
     <a class="mi" href="#recipes" data-view="recipes" aria-current="page"><span class="ni"><svg viewBox="2.50 2.95 27 27" aria-hidden="true"><rect x="7.5" y="10.6" width="17" height="2.6" rx="1.3" fill="#4f4038"/><path d="M10 10.8c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3Z" fill="#4f4038"/><path d="M4.5 15.4h23c0 6.2-5 10.6-11.5 10.6S4.5 21.6 4.5 15.4Z" fill="#4f4038"/><rect x="11.5" y="24.6" width="9" height="2.8" rx="1.2" fill="#4f4038"/></svg></span>菜肴图鉴</a>
     <span class="mi soon"><span class="ni"><svg viewBox="3.10 2.50 27 27" aria-hidden="true"><path d="M3.2 16c0-5 5.6-8.6 11.8-8.6 4.6 0 8 2.2 10 5.2l3.6-3.2c.6-.5 1.5-.1 1.4.7l-.8 5.9.8 5.9c.1.8-.8 1.2-1.4.7l-3.6-3.2c-2 3-5.4 5.2-10 5.2C8.8 24.6 3.2 21 3.2 16Z" fill="#4f4038"/><circle cx="8.6" cy="14.4" r="1.6" fill="#e8dfc8"/><path d="M12.6 10.6c1.9 2.6 1.9 8.2 0 10.8" fill="none" stroke="#e8dfc8" stroke-width="1.5" stroke-linecap="round"/></svg></span>生物图鉴<i>即将上线</i></span>
-    <span class="mi soon"><span class="ni"><svg viewBox="2.75 3.15 27 27" aria-hidden="true"><mask id="fmk"><rect x="0" y="0" width="32" height="32" fill="#fff"/><circle cx="22.4" cy="9.4" r="4.6" fill="#000"/></mask><ellipse cx="15" cy="17.5" rx="9.5" ry="11" fill="#4f4038" mask="url(#fmk)"/><path d="M10.8 16.2l3.4-1.3" stroke="#e8dfc8" stroke-width="1.6" stroke-linecap="round"/></svg></span>家具图鉴<i>即将上线</i></span>
+    <a class="mi" href="#furniture" data-view="furniture"><span class="ni"><svg viewBox="2.75 3.15 27 27" aria-hidden="true"><mask id="fmk"><rect x="0" y="0" width="32" height="32" fill="#fff"/><circle cx="22.4" cy="9.4" r="4.6" fill="#000"/></mask><ellipse cx="15" cy="17.5" rx="9.5" ry="11" fill="#4f4038" mask="url(#fmk)"/><path d="M10.8 16.2l3.4-1.3" stroke="#e8dfc8" stroke-width="1.6" stroke-linecap="round"/></svg></span>家具图鉴</a>
     <span class="mi soon"><span class="ni"><svg viewBox="3.20 3.00 27 27" aria-hidden="true"><path d="M15.6 28.4c-1.3-1.6-1.6-4-1.2-6.4.3-1.8.6-3.2.5-4.8" fill="none" stroke="#4f4038" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 17.6C10 17.8 6.2 14.6 5.4 9.4c4.6-.2 8.4 3.2 9 8.2Z" fill="#4f4038"/><path d="M14.8 17.6c1.4-5.8 6.8-9.4 13.2-9.2-1 5.8-6.8 9.6-13.2 9.2Z" fill="#4f4038"/><path d="M15.2 12.8c-1.3-3.2.1-6.8 2.8-8.2 1.3 3.2-.1 6.6-2.8 8.2Z" fill="#4f4038"/></svg></span>植物图鉴<i>即将上线</i></span>
     <a class="mi" href="#starsea" data-view="starsea"><span class="ni"><svg viewBox="1.75 -0.9 31 31" aria-hidden="true"><circle cx="14.3" cy="2.8" r="1.6" fill="#4f4038"/><path d="M8.11 5.46 A2.48 2.48 0 0 1 12.33 7.52 A2.48 2.48 0 0 1 11.68 12.18 A2.48 2.48 0 0 1 7.05 13.00 A2.48 2.48 0 0 1 4.84 8.84 A2.48 2.48 0 0 1 8.11 5.46Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.50 5.20 L21.62 6.76 L23.45 7.34 L22.31 8.89 L22.32 10.81 L20.50 10.20 L18.68 10.81 L18.69 8.89 L17.55 7.34 L19.38 6.76Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.6 18.4C9 16.6 18 14.2 28.2 13.4" fill="none" stroke="#4f4038" stroke-width="1.7" stroke-linecap="round"/><path d="M3.2 20.6C10 19.8 18 17.4 26.2 16.8C26.4 19.6 23 22.4 18.6 24.6C14.6 26.6 9.6 27.6 6.6 25.4C5 24.2 4.4 22.6 3.2 20.6Z" fill="#4f4038" stroke="#4f4038" stroke-width="1" stroke-linejoin="round"/><path d="M3.8 21.4C6.6 21.8 8.6 22.1 10.8 22" fill="none" stroke="#e8dfc8" stroke-width=".9" stroke-linecap="round"/><circle cx="29.6" cy="15" r="1.6" fill="#4f4038"/><rect x="27.9" y="17.1" width="3.8" height="5.4" rx="1.6" fill="#4f4038"/></svg></span>星海图鉴</a>
   </nav>
@@ -561,6 +581,37 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
     <div class="fr"><span class="fl">星系</span><div class="opts" id="fGal"></div></div>
   </div></div>
   <div class="grid ngrid" id="nlist"></div>
+</section>
+<section class="sheet" id="v-furniture" hidden>
+  <div class="stick"><div class="top">
+    <div class="act" id="fact"></div>
+    <div class="sortw"><button class="sbtn" id="fsbtn" aria-haspopup="true" aria-expanded="false"><span id="fslabel">默认顺序 / 正序</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4v15M3.5 15.5 7 19l3.5-3.5M17 20V5M13.5 8.5 17 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="smenu" id="fsmenu" hidden>
+        <button class="sk" data-fsk="df">默认顺序</button>
+        <button class="sk" data-fsk="nm">名称</button>
+        <button class="sk" data-fsk="set">套组</button>
+        <div class="sdir"><button data-fsd="d"><i></i>正序</button><button data-fsd="a"><i></i>反序</button></div>
+      </div></div>
+    <div class="tool"><input class="q" id="fq" type="search" placeholder="搜家具名、套组或制作材料" autocomplete="off"></div>
+  </div>
+  <div class="filters">
+    <div class="fr"><span class="fl">类型</span><div class="opts" id="fFc"></div></div>
+    <div class="fr"><span class="fl">更多</span><div class="dds">
+      <div class="dd"><button class="fb" data-ff data-dd="fs" data-l="分类" aria-expanded="false">分类</button>
+      <div class="pop wide" id="d-fs" hidden><div class="cols" id="fFs"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="fo" data-l="获取方式" aria-expanded="false">获取方式</button>
+      <div class="pop" id="d-fo" hidden><div class="opts" id="fFo"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="fset" data-l="套组" aria-expanded="false">套组</button>
+      <div class="pop" id="d-fset" hidden><div class="opts" id="fFset"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="fcol" data-l="颜色" aria-expanded="false">颜色</button>
+      <div class="pop" id="d-fcol" hidden><div class="opts" id="fFcol"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="fmat" data-l="材质" aria-expanded="false">材质</button>
+      <div class="pop" id="d-fmat" hidden><div class="opts" id="fFmat"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="frc" data-l="可制作" aria-expanded="false">可制作</button>
+      <div class="pop" id="d-frc" hidden><div class="opts" id="fFrc"></div></div></div>
+    </div></div>
+  </div></div>
+  <div id="flist"></div>
 </section>
 <section class="sheet" id="v-starsea" hidden>
   <div class="stick"><div class="top">
@@ -651,7 +702,7 @@ function drawSide(){
     return `<div><div class="fam">${f}</div><div class="opts">${items.map(i=>{const k=count("ing",r=>r.names.includes(i));const on=st.ing.includes(i);
       return `<button class="o" data-k="ing" data-v="${esc(i)}" aria-pressed="${on}" ${!k&&!on?"disabled":""}><span class="dot" style="--dc:${c}"></span>${esc(i)}<i>${k}</i></button>`}).join("")}</div></div>`}).join("")||`<div class="fam">没有这个原料</div>`;
   const n={ing:st.ing.length,fx:st.fx.length+(st.tier?1:0),app:st.app.length,q:st.q.length,fl:st.fl.length,nb:st.nb.length};
-  for(const b of document.querySelectorAll(".fb"))b.innerHTML=esc(b.dataset.l)+(n[b.dataset.dd]?`<b>${n[b.dataset.dd]}</b>`:"");
+  for(const b of document.querySelectorAll(".fb:not([data-ff])"))b.innerHTML=esc(b.dataset.l)+(n[b.dataset.dd]?`<b>${n[b.dataset.dd]}</b>`:"");
 }
 const FLI={
  禾夏:'<svg class="fli" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#6f8f2c"/><path d="M2.6 8.4C3.7 7.8 5.7 8 7.2 9.3L8 10.1l.8-.8C10.3 8 12.3 7.8 13.4 8.4 13.2 11.3 11 13.3 8 13.3S2.8 11.3 2.6 8.4Z" fill="#fff"/><path d="M8 2.8c1.6 1.7 2.3 3.3 2 4.6-.3 1.1-1.1 1.6-2 1.6S6.3 8.5 6 7.4C5.7 6.1 6.4 4.5 8 2.8Z" fill="#fff"/></svg>',
@@ -714,11 +765,14 @@ function tog(k,v){const a=st[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");
-  if(!t){const c=e.target.closest("[data-card]");if(c)openDlg(ALL[+c.dataset.card]);const n=e.target.closest("[data-nb]");if(n)openNb(NB[+n.dataset.nb]);return}
+  if(!t){const fu=e.target.closest("[data-fur]");if(fu){openFur(FUR[+fu.dataset.fur]);return}const fc=e.target.closest("[data-fcard]");if(fc){openFur(FUR[+fc.dataset.fcard]);return}const c=e.target.closest("[data-card]");if(c)openDlg(ALL[+c.dataset.card]);const n=e.target.closest("[data-nb]");if(n)openNb(NB[+n.dataset.nb]);return}
   if(t.id==="xdlg"){$("dlg").close();return}
   if(t.id==="cpbtn"){$("cpdlg").showModal();return}
   if(t.id==="cpx"){$("cpdlg").close();return}
   if(t.dataset.open){openDlg(ALL[+t.dataset.open]);return}
+  if(t.dataset.fopen){openFur(FUR[+t.dataset.fopen]);return}
+  if(t.dataset.fur){openFur(FUR[+t.dataset.fur]);return}
+  if(t.dataset.fk||t.dataset.frk||t.dataset.fsk||t.dataset.fsd||t.id==="fclr"||t.id==="fsbtn"){furClick(t);return}
   if(t.dataset.recipe){const r=ALL.find(x=>x.nm===t.dataset.recipe);if(r){$("dlg").close();openDlg(r)}return}
   if(t.dataset.nk){tog(t.dataset.nk,t.dataset.v);drawNb();return}
   if(t.closest("dialog"))$("dlg").close();
@@ -736,12 +790,12 @@ document.addEventListener("click",e=>{
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("cpdlg").addEventListener("click",e=>{if(e.target===$("cpdlg"))$("cpdlg").close()});
 function closeD(){for(const b of document.querySelectorAll(".fb")){b.setAttribute("aria-expanded","false");$("d-"+b.dataset.dd).hidden=true}}
-function closeS(){$("smenu").hidden=true;$("sbtn").setAttribute("aria-expanded","false")}
+function closeS(){for(const k of ["","f"]){$(k+"smenu").hidden=true;$(k+"sbtn").setAttribute("aria-expanded","false")}}
 function closeH(){$("hpop").hidden=true;$("hbtn").setAttribute("aria-expanded","false")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dlg").open){closeH();closeD();closeS()}});
 document.addEventListener("click",e=>{
   const p=e.composedPath(),inn=c=>p.some(n=>n.classList&&n.classList.contains(c));
-  const open=[["help",!$("hpop").hidden,closeH],["sortw",!$("smenu").hidden,closeS],["dd",[...document.querySelectorAll(".pop")].some(x=>!x.hidden),closeD]];
+  const open=[["help",!$("hpop").hidden,closeH],["sortw",!$("smenu").hidden||!$("fsmenu").hidden,closeS],["dd",[...document.querySelectorAll(".pop")].some(x=>!x.hidden),closeD]];
   let shut=false;for(const [c,o,f] of open)if(o&&!inn(c)){f();shut=true}
   if(shut&&!open.some(([c])=>inn(c))){e.stopPropagation();e.preventDefault()}
 },true);
@@ -779,7 +833,8 @@ const TI={
 "熟练度":S('<rect x="1.8" y="9" width="3.2" height="5.2" rx="1"/><rect x="6.4" y="5.8" width="3.2" height="8.4" rx="1"/><rect x="11" y="2" width="3.2" height="12.2" rx="1"/>'),
 "纪念奖励":S('<rect x="1.8" y="5.4" width="12.4" height="3" rx="1"/><rect x="2.8" y="8.4" width="10.4" height="5.8" rx="1.2"/><path d="M8 5.4v8.8" stroke="#fbf7e8" stroke-width="1.3"/><path d="M8 5.2C6.8 2.8 4.4 3 4.8 4.4 5.1 5.4 8 5.2 8 5.2Zm0 0c1.2-2.4 3.6-2.2 3.2-.8C10.9 5.4 8 5.2 8 5.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>')};
 const ITEMI=new Set(["专业放映机", "丰年挚友服", "得闲茶炉", "成熟气质挚友服", "手作虎斑猫玩偶", "拾穗麦草垛", "无量度人挚友服", "时尚黑猫眼墨镜", "有电充电桩", "杂草", "果果乐实验箱", "桃林侠风木人桩", "桃林侠风梅花桩", "毛绒天空玩偶", "沙野远旅挚友服", "泊光充能书柜", "泊光启航氛围灯", "流金石", "浅黄循环回收箱", "牛油果", "牧流云制帽箱", "独角仙", "眠月睡袍", "破洞有理挚友服", "竹子", "笔记本电脑", "红穗侠风挚友服", "绵云挚友服", "航路巡查挚友服", "苹果", "萌草挚友服", "落日原风滚草", "迎客松种子", "野趣犬屋", "雅克想象挚友服", "骄阳橙运动鞋", "鹤长生书法组", "黄花仙人球盆栽", "黄金大兜丸雕像"]);
-const itemIc=x=>{const r=ALL.find(d=>d.nm===x);const src=r?`assets/dishes/${+r.id}.webp`:ITEMI.has(x)?`assets/items/${encodeURIComponent(x)}.webp`:"";return src?`<img class="iic" src="${src}" alt="" loading="lazy">`:""};
+const furBy=x=>FUR.find(r=>r.n===x);
+const itemIc=x=>{const r=ALL.find(d=>d.nm===x),f=r?null:furBy(x);const src=r?`assets/dishes/${+r.id}.webp`:ITEMI.has(x)?`assets/items/${encodeURIComponent(x)}.webp`:f?`assets/furniture/${f.id}.webp`:"";return src?`<img class="iic" src="${src}" alt="" loading="lazy">`:""};
 function nbMatch(n,skip){
   const q=$("nq").value.trim();
   if(skip!=="role"&&st.role.length&&!st.role.includes(n.role))return false;
@@ -797,12 +852,13 @@ function drawNb(){
   const rows=NB.map((n,i)=>[n,i]).filter(([n])=>nbMatch(n)).sort((a,b)=>((a[0].role==="剧情常驻"?-1:GO[a[0].galaxy]??9)-(b[0].role==="剧情常驻"?-1:GO[b[0].galaxy]??9))||a[1]-b[1]);
   st.role=[];const tags=st.gal.map(v=>["gal",v]);
   $("nact").innerHTML=tags.map(([k,v])=>`<button class="tag" data-nk="${k}" data-v="${esc(v)}">${esc(v)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+`<span class="cnt"><b>${rows.length}</b> / ${NB.length} 位</span>`;
-  $("nlist").innerHTML=rows.length?rows.map(([n,i])=>`<article class="ncard" data-nb="${i}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy"><div class="nn"><div class="nrow"><b>${esc(n.name)}</b><span class="en">${esc(n.en)}</span></div><span class="ntags">${n.role==="季节友邻"?`<span class="seasonp">季节限定</span>`:""}${n.galaxy?`<span class="galp g-${esc(n.galaxy)}">${FLI[n.galaxy]||""}${esc(n.galaxy)}</span>`:""}</span>${n.love.length?`<div class="nlk">喜爱</div><div class="nlove">${n.love.slice(0,n.love.length>4?3:4).map(x=>`<span title="${esc(x)}">${itemIc(x)}<em>${esc(x)}</em></span>`).join("")}${n.love.length>4?`<span class="more" title="${esc(n.love.slice(3).join("、"))}">+${n.love.length-3}</span>`:""}</div>`:""}</div></article>`).join(""):`<div class="empty">没有符合条件的友邻。</div>`;
+  $("nlist").innerHTML=rows.length?rows.map(([n,i])=>`<article class="ncard" data-nb="${i}"><img src="assets/neighbors/${n.id}.png" alt="" loading="lazy"><div class="nn"><div class="nrow"><b>${esc(n.name)}</b><span class="en">${esc(n.en)}</span></div><span class="ntags">${n.role==="季节友邻"?`<span class="seasonp">季节限定</span>`:""}${n.galaxy?`<span class="galp g-${esc(n.galaxy)}">${FLI[n.galaxy]||""}${esc(n.galaxy)}</span>`:""}</span>${n.love.length?`<div class="nlk">喜爱</div><div class="nlove">${n.love.slice(0,n.love.length>4?3:4).map(x=>`<span title="${esc(x)}"${furBy(x)?` class="flink" data-fur="${furBy(x).i}"`:""}>${itemIc(x)}<em>${esc(x)}</em></span>`).join("")}${n.love.length>4?`<span class="more" title="${esc(n.love.slice(3).join("、"))}">+${n.love.length-3}</span>`:""}</div>`:""}</div></article>`).join(""):`<div class="empty">没有符合条件的友邻。</div>`;
   save();
 }
 function openNb(n){
   const d=$("dlg");d.classList.add("wide");
-  const chips=(arr,link)=>arr.length?`<div class="chips">${arr.map(x=>link&&ALL.some(r=>r.nm===x)?`<button data-recipe="${esc(x)}" title="查看菜谱">${itemIc(x)}${esc(x)}</button>`:`<span>${itemIc(x)}${esc(x)}</span>`).join("")}</div>`:`<p>—</p>`;
+  const chip=(x,link,lab)=>link&&ALL.some(r=>r.nm===x)?`<button data-recipe="${esc(x)}" title="查看菜谱">${itemIc(x)}${lab||esc(x)}</button>`:furBy(x)?`<button data-fur="${furBy(x).i}" title="查看家具">${itemIc(x)}${lab||esc(x)}</button>`:`<span>${itemIc(x)}${lab||esc(x)}</span>`;
+  const chips=(arr,link)=>arr.length?`<div class="chips">${arr.map(x=>chip(x,link)).join("")}</div>`:`<p>—</p>`;
   const box=(k,body)=>`<div class="box"><div class="k">${k==="生日"?GI.cake:TI[k.split(" ")[0]]||""}${k}</div>${body}</div>`;
   const info=[["身份",n.role],["职业",n.job],["星系",n.galaxy],["生日",n.birthday],["星海专长",n.skill],["不擅长",n.weak]].filter(x=>x[1]);
   d.innerHTML=`<div class="ndg"><div class="art">${n.art?`<img src="assets/neighbors/art/${n.id}.webp" alt="${esc(n.name)}">`:`<img class="small" src="assets/neighbors/${n.id}.png" alt="${esc(n.name)}">`}</div>
@@ -816,7 +872,7 @@ function openNb(n){
   ${n.nicknames.length?box("亲密昵称",chips(n.nicknames)):""}
   ${n.memos.length?box("亲密度备忘",`<ol>${n.memos.map(m=>`<li>${esc(m.replace(/^《|》$/g,""))}</li>`).join("")}</ol>`):""}
   ${n.letters.length?box("友情信件",`<ul>${n.letters.map(([dd,tt])=>`<li>相识 ${dd} 天：${esc(tt)}</li>`).join("")}</ul>`):""}
-  ${n.rewards.length?box(`纪念奖励${n.token?` · ${esc(n.token)}`:""}`,`<div class="chips">${n.rewards.map(([s,it,c])=>`<span>${s}. ${esc(it)}${c>1?" ×"+c:""}</span>`).join("")}</div>`):""}
+  ${n.rewards.length?box(`纪念奖励${n.token?` · ${esc(n.token)}`:""}`,`<div class="chips">${n.rewards.map(([s,it,c])=>chip(it,true,`${s}. ${esc(it)}${c>1?" ×"+c:""}`)).join("")}</div>`):""}
   </div><button class="xbtn" id="xdlg" aria-label="关闭" autofocus><svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
   d.showModal();
 }
@@ -887,12 +943,110 @@ document.addEventListener("click",e=>{
   const pin=e.target.closest("[data-ssi]");if(pin){ssPick(+pin.dataset.ssi,true);return}
   const card=e.target.closest("[data-ssc]");if(card){ssPick(+card.dataset.ssc,false)}
 });
+/* ===== 家具图鉴 ===== */
+const FD=__FUR__;
+const FUR=FD.items.map((r,i)=>Object.assign(r,{i}));
+const FSET=Object.fromEntries(FD.sets.map(([id,n,en])=>[id,{n,en,m:FUR.filter(r=>r.set===id)}]));
+const FMAIN=["起居","装饰物","绿植","功能家具","硬装","户外布设","其他"];
+const FCOL={棕色:"#9a6a3c",白色:"#f6f1e6",绿色:"#5f9a3c",黄色:"#e8c33a",彩色:"conic-gradient(#e0564a,#e8c33a,#5f9a3c,#3b8fb8,#9a6fc0,#e0564a)",蓝色:"#3b7fc4",橙色:"#e08a2e",黑色:"#3a3330",灰色:"#9a958d",红色:"#d0453a",粉色:"#ec9bb5",紫色:"#8a5cc4",青色:"#3aa8a0",金色:"#d4a82a",银色:"#c3c6cc"};
+const fByCount=list=>{const c={};for(const v of list)c[v]=(c[v]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])};
+const FOB=fByCount(FUR.flatMap(r=>r.og)).sort((a,b)=>(a==="暂无记录")-(b==="暂无记录"));
+const FMAT=fByCount(FUR.flatMap(r=>r.mat));
+const FSUB=FMAIN.map(c=>[c,fByCount(FUR.filter(r=>r.c===c).map(r=>r.s))]);
+const FDEF=()=>({sort:"df:d",c:[],s:[],og:[],set:[],col:[],mat:[],rc:[],text:""});
+let fs=FDEF();
+try{const s=JSON.parse(localStorage.getItem("xbgdF")||"null");if(s)fs=Object.assign(FDEF(),s)}catch(e){}
+if(!/^(df|nm|set):[ad]$/.test(fs.sort))fs.sort="df:d";
+const FS=b=>`<svg class="gi" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">${b}</svg>`;
+const FI={
+"分类":FS('<rect x="1.6" y="1.6" width="5.4" height="5.4" rx="1.4"/><rect x="9" y="1.6" width="5.4" height="5.4" rx="1.4"/><rect x="1.6" y="9" width="5.4" height="5.4" rx="1.4"/><rect x="9" y="9" width="5.4" height="5.4" rx="1.4"/>'),
+"类型":FS('<rect x="1.4" y="6.2" width="13.2" height="5.4" rx="2"/><rect x="3.4" y="2.6" width="9.2" height="4.6" rx="1.6"/><rect x="2.6" y="11" width="2" height="2.8" rx=".8"/><rect x="11.4" y="11" width="2" height="2.8" rx=".8"/>'),
+"尺寸":FS('<rect x="1.2" y="4.6" width="13.6" height="6.8" rx="1.6"/><path d="M4 4.6v3M6.6 4.6v2M9.4 4.6v3M12 4.6v2" stroke="#f1e9d4" stroke-width="1.2" stroke-linecap="round"/>'),
+"颜色":FS('<path d="M8 1.6C4.2 1.6 1.4 4.4 1.4 7.8s2.6 6.6 6 6.6c1.4 0 1.8-.9 1.4-1.9-.4-1 .2-1.9 1.3-1.9h1.6c1.9 0 3-1.3 3-3.1C14.6 4.2 11.8 1.6 8 1.6Z"/><circle cx="5" cy="6.4" r="1.1" fill="#f1e9d4"/><circle cx="8" cy="4.6" r="1.1" fill="#f1e9d4"/><circle cx="11" cy="6.2" r="1.1" fill="#f1e9d4"/>'),
+"材质":FS('<path d="M8 1.4 14.2 4.8v6.4L8 14.6 1.8 11.2V4.8Z"/><path d="M1.8 4.8 8 8.2l6.2-3.4M8 8.2v6.4" fill="none" stroke="#f1e9d4" stroke-width="1.1" stroke-linejoin="round"/>'),
+"套组":FS('<path d="M8 1.6 14.6 5 8 8.4 1.4 5Z"/><path d="M1.4 8 8 11.4 14.6 8M1.4 11 8 14.4 14.6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'),
+"获取":FS('<path d="M8 15s-5-5-5-8.6a5 5 0 0 1 10 0C13 10 8 15 8 15Z"/><circle cx="8" cy="6.4" r="1.9" fill="#f1e9d4"/>'),
+"制作材料":FS('<path d="M2 13.2 8.4 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3.4 9.6 1.6l4.8 4.8-1.8 2.6-1.6-1.6-1.4 1.4-2.8-2.8 1.4-1.4Z"/>')};
+const fIco=r=>`<span class="ico fico"><img src="assets/furniture/${r.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
+const fDot=c=>`<span class="dot fdot" style="--dc:${FCOL[c]||"#999"}"></span>`;
+const fSub=r=>[r.c,r.s,r.sub!==r.s?r.sub:""].filter((v,k,a)=>v&&a.indexOf(v)===k).join(" · ");
+const fRc=r=>r.rc.map(([n,q])=>`<span class="ing info">${esc(n)}<b class="fq">×${q}</b></span>`).join("");
+function fMatch(r,skip){
+  if(skip!=="c"&&fs.c.length&&!fs.c.includes(r.c))return false;
+  if(skip!=="s"&&fs.s.length&&!fs.s.includes(r.s))return false;
+  if(skip!=="og"&&fs.og.length&&!r.og.some(x=>fs.og.includes(x)))return false;
+  if(skip!=="set"&&fs.set.length&&!fs.set.includes(String(r.set)))return false;
+  if(skip!=="col"&&fs.col.length&&!r.col.some(x=>fs.col.includes(x)))return false;
+  if(skip!=="mat"&&fs.mat.length&&!r.mat.some(x=>fs.mat.includes(x)))return false;
+  if(skip!=="rc"&&fs.rc.length&&!fs.rc.includes(r.rc.length?"可制作":"不可制作"))return false;
+  const q=fs.text.trim().toLowerCase();
+  if(q&&![r.n,r.en,r.s,r.sub,r.set?FSET[r.set].n:"",...r.rc.map(x=>x[0])].join(" ").toLowerCase().includes(q))return false;
+  return true;
+}
+function fOpts(el,key,list,test,label,dot){
+  el.innerHTML=list.map(v=>{const c=FUR.filter(r=>fMatch(r,key)&&test(r,v)).length;const on=fs[key].includes(v);
+    return `<button class="o" data-fk="${key}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?"disabled":""}>${dot?dot(v):""}${esc(label?label(v):v)}<i>${c}</i></button>`}).join("");
+}
+function drawFur(){
+  fOpts($("fFc"),"c",FMAIN,(r,v)=>r.c===v);
+  $("fFs").innerHTML=FSUB.map(([c,l])=>{
+    const b=l.map(v=>{const n=FUR.filter(r=>fMatch(r,"s")&&r.s===v).length;const on=fs.s.includes(v);
+      return `<button class="o" data-fk="s" data-v="${esc(v)}" aria-pressed="${on}" ${!n&&!on?"disabled":""}>${esc(v)}<i>${n}</i></button>`}).join("");
+    return `<div><div class="fam">${c}</div><div class="opts">${b}</div></div>`}).join("");
+  fOpts($("fFo"),"og",FOB,(r,v)=>r.og.includes(v));
+  fOpts($("fFset"),"set",FD.sets.map(s=>String(s[0])),(r,v)=>String(r.set)===v,v=>FSET[v].n);
+  fOpts($("fFcol"),"col",Object.keys(FCOL),(r,v)=>r.col.includes(v),null,fDot);
+  fOpts($("fFmat"),"mat",FMAT,(r,v)=>r.mat.includes(v));
+  fOpts($("fFrc"),"rc",["可制作","不可制作"],(r,v)=>(r.rc.length?"可制作":"不可制作")===v);
+  for(const b of document.querySelectorAll(".fb[data-ff]")){const n=fs[{fs:"s",fo:"og",fset:"set",fcol:"col",fmat:"mat",frc:"rc"}[b.dataset.dd]].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
+  let rows=FUR.filter(r=>fMatch(r));
+  const [sk,sd]=fs.sort.split(":"),sg=sd==="a"?-1:1;
+  rows.sort(sk==="nm"?(a,b)=>sg*a.n.localeCompare(b.n,"zh")||a.i-b.i:sk==="set"?(a,b)=>(!a.set-!b.set)||sg*((a.set||0)-(b.set||0))||a.i-b.i:(a,b)=>sg*(a.i-b.i));
+  for(const b of document.querySelectorAll("[data-fsk]"))b.setAttribute("aria-pressed",b.dataset.fsk===sk);
+  for(const b of document.querySelectorAll("[data-fsd]"))b.setAttribute("aria-pressed",b.dataset.fsd===sd);
+  $("fslabel").textContent=({nm:"名称",set:"套组"}[sk]||"默认顺序")+" / "+(sd==="a"?"反序":"正序");
+  const tags=[];
+  for(const k of ["c","s","og","set","col","mat","rc"])for(const v of fs[k])tags.push([k,v,k==="set"?FSET[v].n+"套组":v]);
+  if(fs.text.trim())tags.push(["text","","“"+fs.text.trim()+"”"]);
+  $("fact").innerHTML=tags.map(([k,v,l])=>`<button class="tag" data-frk="${k}" data-frv="${esc(v)}" aria-label="去掉 ${esc(l)}">${esc(l)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+(tags.length?`<button class="clear" id="fclr">全部清空</button>`:"")+`<span class="cnt"><b>${rows.length}</b> / ${FUR.length} 件</span>`;
+  $("flist").innerHTML=rows.length?`<div class="grid">${rows.map(fCard).join("")}</div>`:`<div class="empty">没有符合条件的家具。<br>试试去掉几个条件。</div>`;
+}
+function fCard(r){
+  return `<article class="card fcard" data-fcard="${r.i}">
+    <div class="hd">${fIco(r)}<div class="hn"><button class="nm" data-fopen="${r.i}">${esc(r.n)}</button><span class="sub fsub" title="${esc(r.rc.length?"可制作":r.ob||"暂无记录")}">${esc(r.rc.length?"可制作":r.ob||"暂无记录")}</span></div></div>
+  </article>`;
+}
+function openFur(r){
+  const d=$("dlg");d.classList.remove("wide");const s=r.set?FSET[r.set]:null;
+  const box=(k,v)=>`<div class="box"><div class="k">${FI[k]}${k}</div><div class="iv">${v}</div></div>`;
+  d.innerHTML=`<div class="dg fdg">
+    <div class="hd">${fIco(r)}<div><h2>${esc(r.n)}</h2>${r.en?`<div class="fen">${esc(r.en)}</div>`:""}</div></div>
+    ${r.d?`<p>${esc(r.d)}</p>`:""}
+    <div class="igrid c3">${[box("类型",esc(r.c)),r.s&&r.s!==r.c?box("分类",esc([r.s,r.sub!==r.s?r.sub:""].filter(Boolean).join(" · "))):"",r.size?box("尺寸",esc(r.size)):"",r.col.length?box("颜色",r.col.map(c=>`<span class="fc1">${fDot(c)}${esc(c)}</span>`).join("")):"",r.mat.length?box("材质",esc(r.mat.join("、"))):""].join("")}</div>
+    <div class="box"><div class="k">${FI["获取"]}获取</div><p>${esc(r.ob||"暂无记录")}</p></div>
+    ${r.rc.length?`<div class="box"><div class="k">${FI["制作材料"]}制作材料</div><div class="il">${fRc(r)}</div></div>`:""}
+    ${s?`<div class="box"><div class="k">${FI["套组"]}${esc(s.n)}套组 · ${s.m.length} 件</div><div class="fmem">${s.m.map(m=>`<button data-fopen="${m.i}" title="${esc(m.n)}"${m===r?' aria-current="true"':""}><img src="assets/furniture/${m.id}.webp" alt="" loading="lazy"><span>${esc(m.n)}</span></button>`).join("")}</div></div>`:""}
+    <button class="xbtn" id="xdlg" aria-label="关闭" autofocus><svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
+  if(!d.open)d.showModal();else d.scrollTop=0;
+}
+function fUpdate(){drawFur();try{localStorage.setItem("xbgdF",JSON.stringify(fs))}catch(e){}}
+function furClick(t){
+  if(t.closest("dialog"))$("dlg").close();
+  if(t.dataset.fk){const a=fs[t.dataset.fk],i=a.indexOf(t.dataset.v);i<0?a.push(t.dataset.v):a.splice(i,1);fUpdate();return}
+  if(t.dataset.frk){const k=t.dataset.frk;if(k==="text"){fs.text="";$("fq").value=""}else{const a=fs[k];a.splice(a.indexOf(t.dataset.frv),1)}fUpdate();return}
+  if(t.id==="fclr"){const s=fs.sort;fs=FDEF();fs.sort=s;$("fq").value="";fUpdate();return}
+  if(t.id==="fsbtn"){const o=$("fsmenu").hidden;$("fsmenu").hidden=!o;t.setAttribute("aria-expanded",o);return}
+  if(t.dataset.fsk||t.dataset.fsd){const [k,d]=fs.sort.split(":");fs.sort=(t.dataset.fsk||k)+":"+(t.dataset.fsd||d);fUpdate()}
+}
+$("fq").value=fs.text;
+$("fq").addEventListener("input",e=>{fs.text=e.target.value;fUpdate()});
 function route(){
-  const v=location.hash==="#neighbors"?"neighbors":location.hash==="#starsea"?"starsea":"recipes";
-  $("v-recipes").hidden=v!=="recipes";$("v-neighbors").hidden=v!=="neighbors";$("v-starsea").hidden=v!=="starsea";
+  const v=({"#neighbors":"neighbors","#starsea":"starsea","#furniture":"furniture"})[location.hash]||"recipes";
+  for(const k of ["recipes","neighbors","starsea","furniture"])$("v-"+k).hidden=v!==k;
   for(const a of document.querySelectorAll(".mi[data-view]"))a.toggleAttribute("aria-current",a.dataset.view===v);
   if(v==="neighbors")drawNb();
   if(v==="starsea")drawSS();
+  if(v==="furniture")drawFur();
 }
 addEventListener("hashchange",route);
 route();
