@@ -31,7 +31,7 @@ COAST  = hexc('#5ab8ff')   # thick coast line and its glow
 RING1  = hexc('#3d76e9')   # 1st thin outer ring
 RING2  = hexc('#598afd')   # 2nd thin outer ring
 WAVE_OPACITY = 0.35
-REGIONS = [('h83', 7), ('t31', 11)]   # (code, wave random seed)
+REGIONS = [('h83', 7), ('t31', 11), ('h84', 5)]   # (code, wave random seed)
 
 def sm(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
