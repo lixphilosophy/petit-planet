@@ -22,6 +22,8 @@ data/starsea.json        星海数据（scripts/build_starsea.py 生成）
 data/furniture.json      家具数据（scripts/build_furniture.py 生成）
 data/plants.json         植物数据（scripts/build_plants.py 生成）
 data/plant_stages.json   作物、花卉各有哪些生长阶段图标（build_plants.py 读取）
+data/creatures.json      生物数据（scripts/build_creatures.py 生成，以 B 站 wiki 为准）
+data/creature_en.json    生物中英名对照（build_creatures.py 读取）
 data/starsea_map.json    星海地图点位：星屿、星门、空间站坐标
 data/starsea_h84.json    沐雪季·禾夏H84区：从多个资料站收集、核对后整理的星屿数据（来源写在文件的 _sources 里）
 docs/starsea-map-data.md 每张星海地图需要收集的数据清单
@@ -32,7 +34,7 @@ assets/furniture/        家具图标
 assets/materials/        家具制作材料图标
 assets/stages/           作物、花卉、环境植物的生长阶段图标（来自 petitplanet.wiki）
 assets/fonts/            HarmonyOS Sans SC Bold 及其许可协议
-assets/species/          星海生物、植物图标（植物图鉴共用）
+assets/species/          生物、植物图标（生物、植物、星海图鉴共用）
 assets/starsea/          星海地图底图、背景、星星、星屿/星门/空间站图标
 data/starsea/            星海地图陆地轮廓蒙版
 docs/starsea-map-style.md 星海地图样式说明
@@ -46,6 +48,7 @@ python3 scripts/build_neighbors.py neighbors.json data/neighbors.json     # 更�
 python3 scripts/build_starsea.py starsea.json data/starsea.json           # 更新星海数据
 python3 scripts/build_furniture.py furniture.json furniture-sets.json data/furniture.json  # 更新家具数据
 python3 scripts/build_plants.py species.json materials.json data/plants.json  # 更新植物数据
+python3 scripts/build_creatures.py bw_creatures.json species.json data/creature_en.json data/creatures.json  # 更新生物数据
 python3 scripts/render_starsea.py                                         # 重新绘制星海地图（样式见 docs/starsea-map-style.md）
 python3 scripts/build.py                                                  # 生成 index.html
 ```
