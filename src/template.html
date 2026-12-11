@@ -539,7 +539,7 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
     <a class="mi" href="#starsea" data-view="starsea"><span class="ni"><svg viewBox="1.75 -0.9 31 31" aria-hidden="true"><circle cx="14.3" cy="2.8" r="1.6" fill="#4f4038"/><path d="M8.11 5.46 A2.48 2.48 0 0 1 12.33 7.52 A2.48 2.48 0 0 1 11.68 12.18 A2.48 2.48 0 0 1 7.05 13.00 A2.48 2.48 0 0 1 4.84 8.84 A2.48 2.48 0 0 1 8.11 5.46Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.2" stroke-linejoin="round"/><path d="M20.50 5.20 L21.62 6.76 L23.45 7.34 L22.31 8.89 L22.32 10.81 L20.50 10.20 L18.68 10.81 L18.69 8.89 L17.55 7.34 L19.38 6.76Z" fill="#4f4038" stroke="#4f4038" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.6 18.4C9 16.6 18 14.2 28.2 13.4" fill="none" stroke="#4f4038" stroke-width="1.7" stroke-linecap="round"/><path d="M3.2 20.6C10 19.8 18 17.4 26.2 16.8C26.4 19.6 23 22.4 18.6 24.6C14.6 26.6 9.6 27.6 6.6 25.4C5 24.2 4.4 22.6 3.2 20.6Z" fill="#4f4038" stroke="#4f4038" stroke-width="1" stroke-linejoin="round"/><path d="M3.8 21.4C6.6 21.8 8.6 22.1 10.8 22" fill="none" stroke="#e8dfc8" stroke-width=".9" stroke-linecap="round"/><circle cx="29.6" cy="15" r="1.6" fill="#4f4038"/><rect x="27.9" y="17.1" width="3.8" height="5.4" rx="1.6" fill="#4f4038"/></svg></span>星海图鉴</a>
   </nav>
   <button class="cplink" id="cpbtn">版权声明</button>
-  <p class="note">玩家自制的非官方资料站。<br>数据以游戏内为准。</p>
+  <p class="note">玩家自制的非官方资料站。<br>内容以游戏内为准。</p>
 </aside>
 
 <div class="main">
@@ -707,6 +707,8 @@ input[type=search]{line-height:1;padding-top:3px;padding-bottom:0}
       <div class="pop" id="d-fmat" hidden><div class="opts" id="fFmat"></div></div></div>
       <div class="dd"><button class="fb" data-ff data-dd="frc" data-l="可制作" aria-expanded="false">可制作</button>
       <div class="pop" id="d-frc" hidden><div class="opts" id="fFrc"></div></div></div>
+      <div class="dd"><button class="fb" data-ff data-dd="fdye" data-l="可染色" aria-expanded="false">可染色</button>
+      <div class="pop" id="d-fdye" hidden><div class="opts" id="fFdye"></div></div></div>
     </div></div>
   </div></div>
   <div id="flist"></div>
@@ -1076,7 +1078,7 @@ const fByCount=list=>{const c={};for(const v of list)c[v]=(c[v]||0)+1;return Obj
 const FOB=fByCount(FUR.flatMap(r=>r.og)).sort((a,b)=>(a==="暂无记录")-(b==="暂无记录"));
 const FMAT=fByCount(FUR.flatMap(r=>r.mat));
 const FSUB=FMAIN.map(c=>[c,fByCount(FUR.filter(r=>r.c===c).map(r=>r.s))]);
-const FDEF=()=>({grp:false,ico:false,sort:"df:d",c:[],s:[],og:[],set:[],col:[],mat:[],rc:[],text:""});
+const FDEF=()=>({grp:false,ico:false,sort:"df:d",c:[],s:[],og:[],set:[],col:[],mat:[],rc:[],dye:[],text:""});
 let fs=FDEF();
 try{const s=JSON.parse(localStorage.getItem("xbgdF")||"null");if(s)fs=Object.assign(FDEF(),s)}catch(e){}
 if(!/^(df|nm|set):[ad]$/.test(fs.sort))fs.sort="df:d";
@@ -1089,6 +1091,7 @@ const FI={
 "材质":FS('<path d="M8 1.4 14.2 4.8v6.4L8 14.6 1.8 11.2V4.8Z"/><path d="M1.8 4.8 8 8.2l6.2-3.4M8 8.2v6.4" fill="none" stroke="#f1e9d4" stroke-width="1.1" stroke-linejoin="round"/>'),
 "套组":FS('<path d="M8 1.6 14.6 5 8 8.4 1.4 5Z"/><path d="M1.4 8 8 11.4 14.6 8M1.4 11 8 14.4 14.6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'),
 "获取":FS('<path d="M8 15s-5-5-5-8.6a5 5 0 0 1 10 0C13 10 8 15 8 15Z"/><circle cx="8" cy="6.4" r="1.9" fill="#f1e9d4"/>'),
+"染色":FS('<path d="M9.6 1.6 14.4 6.4 8.8 12 4 7.2Z"/><path d="M4 7.2 2.4 8.8c-1 1-1 2.4 0 3.4l1.4 1.4c1 1 2.4 1 3.4 0L8.8 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'),
 "制作材料":FS('<path d="M2 13.2 8.4 6.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3.4 9.6 1.6l4.8 4.8-1.8 2.6-1.6-1.6-1.4 1.4-2.8-2.8 1.4-1.4Z"/>')};
 const fIco=r=>`<span class="ico fico"><img src="assets/furniture/${r.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
 const fDot=c=>`<span class="dot fdot" style="--dc:${FCOL[c]||"#999"}"></span>`;
@@ -1102,6 +1105,7 @@ function fMatch(r,skip){
   if(skip!=="col"&&fs.col.length&&!r.col.some(x=>fs.col.includes(x)))return false;
   if(skip!=="mat"&&fs.mat.length&&!r.mat.some(x=>fs.mat.includes(x)))return false;
   if(skip!=="rc"&&fs.rc.length&&!fs.rc.includes(r.rc.length?"可制作":"不可制作"))return false;
+  if(skip!=="dye"&&fs.dye.length&&!r.dye)return false;
   const q=fs.text.trim().toLowerCase();
   if(q&&![r.n,r.en,r.s,r.sub,r.set?FSET[r.set].n:"",...r.rc.map(x=>x[0])].join(" ").toLowerCase().includes(q))return false;
   return true;
@@ -1121,7 +1125,8 @@ function drawFur(){
   fOpts($("fFcol"),"col",Object.keys(FCOL),(r,v)=>r.col.includes(v),null,fDot);
   fOpts($("fFmat"),"mat",FMAT,(r,v)=>r.mat.includes(v));
   fOpts($("fFrc"),"rc",["可制作","不可制作"],(r,v)=>(r.rc.length?"可制作":"不可制作")===v);
-  for(const b of document.querySelectorAll(".fb[data-ff]:not([data-pp]):not([data-cp])")){const n=fs[{fs:"s",fo:"og",fset:"set",fcol:"col",fmat:"mat",frc:"rc"}[b.dataset.dd]].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
+  fOpts($("fFdye"),"dye",["可染色"],r=>!!r.dye);
+  for(const b of document.querySelectorAll(".fb[data-ff]:not([data-pp]):not([data-cp])")){const n=fs[{fs:"s",fo:"og",fset:"set",fcol:"col",fmat:"mat",frc:"rc",fdye:"dye"}[b.dataset.dd]].length;b.innerHTML=esc(b.dataset.l)+(n?`<b>${n}</b>`:"")}
   let rows=FUR.filter(r=>fMatch(r));
   const [sk,sd]=fs.sort.split(":"),sg=sd==="a"?-1:1;
   rows.sort(sk==="nm"?(a,b)=>sg*a.n.localeCompare(b.n,"zh")||a.i-b.i:sk==="set"?(a,b)=>(!a.set-!b.set)||sg*((a.set||0)-(b.set||0))||a.i-b.i:(a,b)=>sg*(a.i-b.i));
@@ -1129,7 +1134,7 @@ function drawFur(){
   for(const b of document.querySelectorAll("[data-fsd]"))b.setAttribute("aria-pressed",b.dataset.fsd===sd);
   $("fslabel").textContent=({nm:"名称",set:"套组"}[sk]||"默认顺序")+" / "+(sd==="a"?"反序":"正序");
   const tags=[];
-  for(const k of ["c","s","og","set","col","mat","rc"])for(const v of fs[k])tags.push([k,v,k==="set"?FSET[v].n+"套组":v]);
+  for(const k of ["c","s","og","set","col","mat","rc","dye"])for(const v of fs[k])tags.push([k,v,k==="set"?FSET[v].n+"套组":v]);
   if(fs.text.trim())tags.push(["text","","“"+fs.text.trim()+"”"]);
   $("fact").innerHTML=tags.map(([k,v,l])=>`<button class="tag" data-frk="${k}" data-frv="${esc(v)}" aria-label="去掉 ${esc(l)}">${esc(l)}<svg class="tx" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`).join("")+(tags.length?`<button class="clear" id="fclr">全部清空</button>`:"")+`<span class="cnt"><b>${rows.length}</b> / ${FUR.length} 件</span>`;
   $("fsw").setAttribute("aria-checked",!!fs.ico);
@@ -1153,7 +1158,7 @@ function openFur(r){
   d.innerHTML=`<div class="dg fdg">
     <div class="hd">${fIco(r)}<div><h2>${esc(r.n)}</h2>${r.en?`<div class="fen">${esc(r.en)}</div>`:""}</div></div>
     ${r.d?`<p>${esc(r.d)}</p>`:""}
-    <div class="igrid c3">${[box("类型",esc(r.c)),r.s&&r.s!==r.c?box("分类",esc([r.s,r.sub!==r.s?r.sub:""].filter(Boolean).join(" · "))):"",r.size?box("尺寸",esc(r.size)):"",r.col.length?box("颜色",r.col.map(c=>`<span class="fc1">${fDot(c)}${esc(c)}</span>`).join("")):"",r.mat.length?box("材质",esc(r.mat.join("、"))):""].join("")}</div>
+    <div class="igrid c3">${[box("类型",esc(r.c)),r.s&&r.s!==r.c?box("分类",esc([r.s,r.sub!==r.s?r.sub:""].filter(Boolean).join(" · "))):"",r.size?box("尺寸",esc(r.size)):"",r.col.length?box("颜色",r.col.map(c=>`<span class="fc1">${fDot(c)}${esc(c)}</span>`).join("")):"",r.mat.length?box("材质",esc(r.mat.join("、"))):"",r.dye?box("染色","可染色"):""].join("")}</div>
     <div class="box"><div class="k">${FI["获取"]}获取</div><p>${esc(r.ob||"暂无记录")}</p></div>
     ${r.rc.length?`<div class="box"><div class="k">${FI["制作材料"]}制作材料</div><div class="il">${fRc(r)}</div></div>`:""}
     ${s?`<div class="box"><div class="k">${FI["套组"]}${esc(s.n)}套组 · ${s.m.length} 件</div><div class="fmem">${s.m.map(m=>`<button data-fopen="${m.i}" title="${esc(m.n)}"${m===r?' aria-current="true"':""}><img src="assets/furniture/${m.id}.webp" alt="" loading="lazy"><span>${esc(m.n)}</span></button>`).join("")}</div></div>`:""}

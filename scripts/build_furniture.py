@@ -64,5 +64,11 @@ for f in F:
         'rc': [[r['material_cn'], r['quantity'], r['material_id']] for r in rec],
     })
 
+# 可染色：B 站 wiki 家具页「可染色=是」的名单（data/furniture_dye.json，来源写在文件里）
+from pathlib import Path
+DYE = set(json.load(open(Path(__file__).resolve().parent.parent / 'data/furniture_dye.json'))['dyeable'])
+for r in rows:
+    if r['n'] in DYE:
+        r['dye'] = 1
 json.dump({'items': rows, 'sets': sets}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(rows), 'furniture,', len(sets), 'sets ->', out)
