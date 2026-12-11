@@ -933,10 +933,10 @@ function openNb(n){
   d.innerHTML=`<div class="ndg"><div class="art">${n.art?`<img src="assets/neighbors/art/${n.id}.webp" alt="${esc(n.name)}">`:`<img class="small" src="assets/neighbors/${n.id}.png" alt="${esc(n.name)}">`}</div>
   <div class="side"><div><h2>${esc(n.name)}</h2><div class="sub2">${esc(n.en)}</div>${n.intro?`<p class="quote">「${esc(n.intro)}」</p>`:""}</div>
   <div class="igrid c3">${info.map(([k,v])=>box(k,`<div class="iv">${k==="星系"&&FLI[v]?FLI[v]:""}${esc(v)}</div>`)).join("")}</div>
-  ${n.meet||n.move?box("相遇与入住",`<ul>${n.meet?`<li>初遇：${esc(n.meet)}</li>`:""}${n.move?`<li>入住：${esc(n.move)}</li>`:""}</ul>`):""}
+  ${n.abilities.length?box("友邻能力",`<ul>${n.abilities.map(([lv,nm,ds])=>`<li><b>Lv.${lv} ${esc(nm)}</b>：${esc(ds)}</li>`).join("")}</ul>`):""}
   ${n.love.length||n.like.length||n.hate.length||n.hateCat.length?`<div class="box gbox">${n.love.length?`<div class="k">${GI.love}特别喜爱</div>${chips(n.love,true)}`:""}${n.like.length?`<div class="k" style="margin-top:8px">${GI.love}好感</div>${chips(n.like)}`:""}${n.hate.length||n.hateCat.length?`<div class="k" style="margin-top:8px">${GI.hate}反感</div>${chips([...n.hateCat,...n.hate.filter(x=>!n.hateCat.includes(x))])}`:""}</div>`:""}
   ${n.recipe?box("专属菜谱与挚友服",`<div class="chips">${ALL.some(r=>r.nm===n.recipe)?`<button data-recipe="${esc(n.recipe)}">${itemIc(n.recipe)}${esc(n.recipe)}</button>`:`<span>${itemIc(n.recipe)}${esc(n.recipe)}</span>`}${n.outfit?`<span>${itemIc(n.outfit)}${esc(n.outfit)}</span>`:""}</div>`):""}
-  ${n.abilities.length?box("友邻能力",`<ul>${n.abilities.map(([lv,nm,ds])=>`<li><b>Lv.${lv} ${esc(nm)}</b>：${esc(ds)}</li>`).join("")}</ul>`):""}
+  ${n.meet||n.move?box("相遇与入住",`<ul>${n.meet?`<li>初遇：${esc(n.meet)}</li>`:""}${n.move?`<li>入住：${esc(n.move)}</li>`:""}</ul>`):""}
   ${n.stories.length?box("友邻故事",`<ol>${n.stories.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}
   ${n.nicknames.length?box("亲密昵称",chips(n.nicknames)):""}
   ${n.memos.length?box("亲密度备忘",`<ol>${n.memos.map(m=>`<li>${esc(m.replace(/^《|》$/g,""))}</li>`).join("")}</ol>`):""}
