@@ -23,6 +23,8 @@ def source_group(part):
         '星空街市兑换': '星空街市兑换', '万象收藏奖励': '万象收藏奖励', '铲子挖取获得': '铲子挖取',
         '友情惊喜礼盒开启获得': '友情惊喜礼盒', '在星屿与友邻游戏获得': '与友邻游戏',
         '星铃兑换奇遇纪念礼获得': '星铃兑换',
+        '新春流苏好礼获得': '新春活动', '新春希希碎钱铺获得': '新春活动',
+        '星礼气球礼盒概率获得': '星礼气球礼盒', '络米电视购限时购买获得': '络米电视购',
     }
     if p in fixed:
         return fixed[p]
@@ -64,11 +66,22 @@ for f in F:
         'rc': [[r['material_cn'], r['quantity'], r['material_id']] for r in rec],
     })
 
-# 可染色：B 站 wiki 家具页「可染色=是」的名单（data/furniture_dye.json，来源写在文件里）
-from pathlib import Path
-DYE = set(json.load(open(Path(__file__).resolve().parent.parent / 'data/furniture_dye.json'))['dyeable'])
-for r in rows:
-    if r['n'] in DYE:
-        r['dye'] = 1
+# data/furniture.json is the maintained copy: keep fields added by hand (可染色,
+# 套组补正, 配方, 尺寸) and items this dump lacks, instead of overwriting them.
+import os
+if os.path.exists(out):
+    old = json.load(open(out))
+    prev = {r['n']: r for r in old['items']}
+    for r in rows:
+        o = prev.get(r['n'])
+        if not o:
+            continue
+        for k in ('dye', 'set', 'rc', 'size'):
+            if o.get(k) and not r.get(k):
+                r[k] = o[k]
+    seen = {r['n'] for r in rows}
+    rows += [o for n, o in prev.items() if n not in seen]
+    have = {sid for sid, _, _ in sets}
+    sets += [s_ for s_ in old['sets'] if s_[0] not in have]
 json.dump({'items': rows, 'sets': sets}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(rows), 'furniture,', len(sets), 'sets ->', out)

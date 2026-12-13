@@ -9,7 +9,10 @@ import sys
 
 src, out = sys.argv[1], sys.argv[2]
 from pathlib import Path
-EXTRA = json.load(open(Path(__file__).resolve().parent.parent / 'data/neighbors_extra.json'))
+# data/neighbors.json is the maintained copy: hand-collected fields (自我介绍,
+# 好感/反感词条, 故事标题, 职业) are carried over from it.
+import os
+EXTRA = {n['name']: n for n in json.load(open(out))} if os.path.exists(out) else {}
 N = json.load(open(src))['neighbors']
 # Star-sea skills where the catalog's old-test `previous` data disagrees with
 # the 1.0 config (xi-kari.cn, planettender.com agree on these).

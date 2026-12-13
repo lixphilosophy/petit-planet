@@ -28,6 +28,12 @@ for r in R:
                  [x['n'] + ('*' + x['q'] if x['q'] else '') for x in ings],
                  [[e['name'], e['description']] for e in r['effects']],
                  r['description'] or '', nb['neighbor'] if nb else '', r['recipe_type'], r['id'], [(r['proficiency'] or {}).get(k) for k in ('per_cook','per_eat','limit')], r.get('configured_sell_price')])
+# data/recipes.json is the maintained copy: keep dishes already in it that this
+# dump lacks (e.g. ones added by hand from the B 站 wiki), instead of dropping them.
+import os
+if os.path.exists(out):
+    seen = {r[0] for r in rows}
+    rows += [r for r in json.load(open(out)) if r[0] not in seen]
 json.dump(rows, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 c = collections.Counter(x.split('*')[0] for row in rows for x in row[9])
 print(len(rows), sorted(c.items(), key=lambda t: -t[1]))
