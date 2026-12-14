@@ -1289,13 +1289,13 @@ function openCl(r){
   const d=$("dlg");d.classList.remove("wide");const s=r.set?YSET[r.set]:null;
   const box=(k,v,ic)=>`<div class="box"><div class="k">${ic===undefined?FI[k]||"":ic}${k}</div><div class="iv">${v}</div></div>`;
   const cur=(f,v)=>`<span class="fc1"><img class="iic" src="assets/items/${f}.webp" alt="">${esc(v)}</span>`;
-  const kind=[r.c,r.t,r.s].filter((v,k,a)=>v&&a.indexOf(v)===k).join(" · ");
+  const kind=[r.t,r.s].filter((v,k,a)=>v&&v!==r.c&&a.indexOf(v)===k).join(" · ")||r.c;
   d.innerHTML=`<div class="dg fdg">
     <div class="hd">${yIco(r)}<div><h2>${esc(r.n)}</h2>${r.en?`<div class="fen">${esc(r.en)}</div>`:""}</div></div>
     ${r.d?`<p>${esc(r.d)}</p>`:""}
     <div class="igrid c3">${[box("类型",esc(kind)),box("品质",`<span class="fc1">${yDot(r.q)}${YQ[r.q]}</span>`,""),r.st.length?box("风格",esc(r.st.join("、")),""):"",r.col.length?box("颜色",r.col.map(c=>`<span class="fc1">${fDot(c)}${esc(c)}</span>`).join("")):"",r.mat.length?box("材质",esc(r.mat.join("、"))):"",r.nbs?box("同款友邻尺码",esc(r.nbs),""):"",r.tool?box("对应工具",esc(r.tool),""):"",r.pt?box("收藏积分","+"+esc(r.pt),""):"",r.buy?box("购买价",cur("碎钱",r.buy),TI["售价"]):"",r.price?box("售价",cur("碎钱",r.price),TI["售价"]):"",r.rec?box("回收价",cur("友邻服饰币",r.rec),TI["售价"]):""].join("")}</div>
     <div class="box"><div class="k">${FI["获取"]}获取</div><p>${esc(r.ob)}</p></div>
-    ${s?`<div class="box"><div class="k">${FI["套组"]}${esc(s.n)}套组 · ${s.m.length} 件</div>${s.note?`<p>${esc(s.note)}</p>`:""}<div class="fmem">${s.m.map(m=>`<button data-yopen="${m.i}" title="${esc(m.n)}"${m===r?' aria-current="true"':""}><img src="${ySrc(m)}" alt="" loading="lazy"><span>${esc(m.n)}</span></button>`).join("")}</div>${s.reward.length?`<p class="k">集齐奖励：${s.reward.map(x=>{const [n,q]=x.split("*");return `<span class="fc1"><img class="iic" src="assets/items/${encodeURIComponent(n)}.webp" alt="">${esc(n)}${q?" ×"+esc(q):""}</span>`}).join(" ")}</p>`:""}</div>`:""}
+    ${s?`<div class="box"><div class="k">${FI["套组"]}${esc(s.n)}套组 · ${s.m.length} 件</div>${s.note?`<p style="margin-bottom:10px">${esc(s.note)}</p>`:""}<div class="fmem">${s.m.map(m=>`<button data-yopen="${m.i}" title="${esc(m.n)}"${m===r?' aria-current="true"':""}><img src="${ySrc(m)}" alt="" loading="lazy"><span>${esc(m.n)}</span></button>`).join("")}</div>${s.reward.length?`<p class="k" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:8px 0 0">集齐奖励：${s.reward.map(x=>{const [n,q]=x.split("*");return `<span class="fc1"><img class="iic" src="assets/items/${encodeURIComponent(n)}.webp" alt="">${esc(n)}${q?" ×"+esc(q):""}</span>`}).join(" ")}</p>`:""}</div>`:""}
     <button class="xbtn" id="xdlg" aria-label="关闭" autofocus><svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
   if(!d.open)d.showModal();else d.scrollTop=0;
 }
