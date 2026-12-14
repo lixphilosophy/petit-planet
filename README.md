@@ -7,14 +7,14 @@
 - **星海图鉴**：禾夏H83区、塔法T31区、沐雪季·禾夏H84区的星海地图，标出每座星屿、星门和空间站；列出每座星屿能采集和遇到的生物、开放条件，以及各区可初次偶遇的友邻。
 - **家具图鉴**：全部 953 件家具，可按类型、分类、获取方式、套组、颜色、材质、能否制作筛选；详情里有尺寸、制作材料和同套组家具。
 - **植物图鉴**：全部 202 种植物（花卉、作物、环境植物、采集），可按类型、品质、地区、花种筛选；详情里有种植信息、培育方式、同花种或同作物的其他形态。
-- 生物、服饰图鉴即将上线。
+- **服饰图鉴**：756 件服饰（含发型、瞳型、眉毛、工具外观），可按类型、分类、品质、风格、获取方式、套组、颜色、材质筛选；详情里有收藏积分、价格、同款友邻尺码、同套组服饰和集齐奖励。
 
 单文件静态页，`index.html` 由模板和数据生成，直接用浏览器打开或部署到 GitHub Pages 即可。
 
 ## 目录
 
 ```
-src/template.html        页面模板（样式 + 脚本），占位符 __DATA__ / __NB__ / __SS__ / __FUR__ / __PL__ / __REV__
+src/template.html        页面模板（样式 + 脚本），占位符 __DATA__ / __NB__ / __SS__ / __FUR__ / __PL__ / __CR__ / __CL__ / __REV__
 data/ 下的每个 JSON 就是该类资料唯一维护的一份：新增或修正直接改这份文件。生成脚本只用来从外部资料导入，重新生成时会保留文件里已有的手动内容。
 
 data/recipes.json        菜肴数据（scripts/build_data.py 生成）
@@ -24,6 +24,7 @@ data/furniture.json      家具数据（scripts/build_furniture.py 生成）
 data/plants.json         植物数据（scripts/build_plants.py 生成）
 data/plant_stages.json   作物、花卉各有哪些生长阶段图标（build_plants.py 读取）
 data/creatures.json      生物数据（scripts/build_creatures.py 生成）
+data/clothing.json       服饰数据（scripts/build_clothing.py 生成）
 data/starsea_map.json    星海地图点位：星屿、星门、空间站坐标
 data/starsea_h84.json    沐雪季·禾夏H84区：从多个资料站收集、核对后整理的星屿数据（来源写在文件的 _sources 里）
 docs/starsea-map-data.md 每张星海地图需要收集的数据清单
@@ -31,6 +32,7 @@ assets/dishes/           菜肴图标
 assets/neighbors/        友邻头像与立绘
 assets/items/            礼物、挚友服图标
 assets/furniture/        家具图标
+assets/clothing/         服饰图标
 assets/materials/        家具制作材料图标
 assets/stages/           作物、花卉、环境植物的生长阶段图标（来自 petitplanet.wiki）
 assets/fonts/            HarmonyOS Sans SC Bold 及其许可协议
@@ -49,6 +51,7 @@ python3 scripts/build_starsea.py starsea.json data/starsea.json           # 更�
 python3 scripts/build_furniture.py furniture.json furniture-sets.json data/furniture.json  # 更新家具数据
 python3 scripts/build_plants.py species.json materials.json data/plants.json  # 更新植物数据
 python3 scripts/build_creatures.py bw_creatures.json species.json data/creatures.json  # 更新生物数据
+python3 scripts/build_clothing.py bw_clothing.json mumu_outfits.json data/clothing.json  # 更新服饰数据
 python3 scripts/render_starsea.py                                         # 重新绘制星海地图（样式见 docs/starsea-map-style.md）
 python3 scripts/build.py                                                  # 生成 index.html
 ```
